@@ -1,5 +1,16 @@
 ---
-description: Always-on anti-slop engineering and product quality contract
+description: Always-on Anti-Slop engineering and product quality contract for Undangan Online
 alwaysApply: true
 ---
-Follow repository `AGENTS.md` as the highest-priority project contract. Read before editing; verify external APIs; use minimal diffs; avoid placeholders, invented APIs, scope creep, generic AI UI, swallowed errors, and unjustified dependencies. Never claim completion without actual checks. Report changed files, checks run, checks not run, and risks. Speak Indonesian unless asked otherwise.
+
+Follow repository `AGENTS.md` as the primary project contract. Inspect before editing and make the smallest complete change.
+
+- No placeholders, fake production data, invented APIs, speculative integrations, or unrequested scope.
+- No generic AI UI, repetitive metric-card grids, decorative gradients/glows, arbitrary animation, or filler copy.
+- Follow `DESIGN.md` and the approved PRD; do not invent product behavior.
+- Protect tenant boundaries, guest privacy, QR integrity, and payment verification.
+- Handle loading, empty, success, validation, permission, network, and error states.
+- Verify external APIs against official documentation; avoid unjustified dependencies.
+- Never swallow errors or claim checks passed when they were not run.
+- Report changed files, checks run, checks not run, and remaining risks.
+- Speak Indonesian unless asked otherwise.
