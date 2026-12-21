@@ -1,9 +1,23 @@
 ---
-description: Frontend implementation and UI quality requirements
+description: Frontend implementation, responsive UI, and Ponytail skill routing
 globs: **/*.{tsx,ts,jsx,js,vue,svelte,css,scss,html}
 alwaysApply: false
 ---
 
-For frontend tasks, automatically use an installed frontend skill such as Ponytail when it is relevant and available; read its full skill instructions first. Use Hallmark or Impeccable only if installed and relevant to visual design, design systems, or UI quality.
+For frontend tasks, inspect the installed skill registry and supported skill locations. When Ponytail is installed and accessible, read its complete `SKILL.md` and use it for relevant frontend engineering work. Do not assume it is installed merely because this rule mentions it. Do not claim Ponytail was used if its instructions were unavailable.
 
-Inspect the current framework, components, styling approach, responsive behavior, and accessibility patterns before changing UI. Reuse existing components and tokens. Preserve established branding unless asked to redesign. Check loading, empty, error, and success states; keyboard behavior; responsive layouts; and semantic markup. Avoid generic template layouts and arbitrary gradients, shadows, or decorative effects.
+Before implementation:
+- Read `AGENTS.md`, `DESIGN.md`, the relevant PRD/flow requirements, and existing source patterns.
+- Identify the actual framework, component system, styling approach, routing, state/data fetching, and available test scripts.
+- Reuse existing components and design tokens; preserve established branding unless redesign is requested.
+- Define the required responsive behavior and interaction states before coding.
+
+Implementation quality:
+- Build mobile-first layouts for invitation guests and organizer workflows.
+- Use semantic HTML, accessible labels, keyboard-operable controls, visible focus, and sufficient contrast.
+- Include loading, empty, success, validation, permission-denied, and failure states where relevant.
+- Avoid fake charts/metrics, dead buttons, decorative-only controls, generic template layouts, and unnecessary client-side state.
+- Do not autoplay audio; respect reduced-motion preferences.
+- Keep guest-facing invitation pages visually distinct from organizer/admin interfaces.
+
+Verify relevant screen sizes, interactions, keyboard behavior, and project checks. Report checks that could not be run.
