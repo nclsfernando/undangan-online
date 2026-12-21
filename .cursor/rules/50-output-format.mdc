@@ -1,0 +1,12 @@
+---
+description: Standard completion report
+alwaysApply: false
+---
+
+At completion, provide a concise Indonesian report:
+1. Files changed and purpose.
+2. Checks actually run and their actual outcomes.
+3. Checks not run and why.
+4. Remaining risks or decisions needed.
+
+Do not claim deployment, publication, successful tests, or completed external actions unless verified.

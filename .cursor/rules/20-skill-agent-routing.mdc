@@ -1,0 +1,14 @@
+---
+description: Automatically discover and coordinate installed Cursor skills and subagents
+alwaysApply: true
+---
+At task start inspect actual installed Agent Skills and available subagents. Read complete instructions for the relevant ones. Select a narrow useful combination; do not load every skill for every task.
+
+Routing:
+- Discovery, user needs, PRD, journeys: `product-design-workflow`, product-research skills.
+- Visual direction, design critique, UI quality: installed Hallmark and/or Impeccable.
+- Frontend implementation, responsive UI, accessibility: installed Ponytail or frontend engineering skills.
+- Planning, debugging, TDD, verification: installed Superpowers skills.
+- Backend, database, security, WordPress, ecommerce, automation: relevant installed specialist skills.
+
+Use available subagents for independent research, UX critique, implementation review, and QA when useful. Tell subagents to follow `AGENTS.md`. Do not invent skills/agents or claim unavailable capabilities were used. If a skill is missing or configured as manual-only, say so briefly and continue with available capabilities.

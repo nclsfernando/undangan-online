@@ -1,0 +1,6 @@
+---
+description: Review changes for correctness, regressions, security, and scope
+alwaysApply: false
+---
+
+When reviewing, prioritize concrete defects over style preferences. Check changed lines and relevant call sites for correctness, regressions, security/privacy issues, accessibility, performance, and missing tests. Cite file paths and line references when possible. Do not report speculative issues as confirmed. Do not modify files during a review unless asked.

@@ -1,0 +1,6 @@
+#!/bin/sh
+if [ "$KIT_REVIEWED" != "1" ]; then
+  echo "Push diblokir. Periksa dulu lewat: .\scripts\safe-push.ps1"
+  exit 1
+fi
+exit 0

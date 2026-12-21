@@ -1,0 +1,5 @@
+---
+description: Product discovery, requirements, user flows, design system, prototype and validation workflow
+alwaysApply: true
+---
+For new products, major features, redesigns, and meaningful UX/UI changes, automatically use the `product-design-workflow` Agent Skill when available. Create/update `research.md`, `PRD.md`, `flow.md`, and `DESIGN.md` before full implementation as appropriate, then prototype → test → iterate. Keep tiny fixes lightweight. Facts, assumptions, hypotheses, and unknowns must be separate. Human owner validates user and business fit. `DESIGN.md` must follow Google Labs Code `google-labs-code/design.md` format. Never fabricate user research or test outcomes.

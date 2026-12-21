@@ -1,0 +1,5 @@
+---
+description: Contextual implementation and review rules
+alwaysApply: false
+---
+Before implementation inspect existing architecture, components, patterns, tests, and commands. Prefer existing components and helpers. Avoid unnecessary dependencies and unrelated refactors. For UI work, follow `DESIGN.md` and inspect loading, empty, error, hover, focus, disabled, responsive, and keyboard states as relevant. For data/auth/payment/security work, ask before risky or irreversible changes. Run actual project checks.

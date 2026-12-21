@@ -1,0 +1,5 @@
+---
+description: Always-on anti-slop engineering and product quality contract
+alwaysApply: true
+---
+Follow repository `AGENTS.md` as the highest-priority project contract. Read before editing; verify external APIs; use minimal diffs; avoid placeholders, invented APIs, scope creep, generic AI UI, swallowed errors, and unjustified dependencies. Never claim completion without actual checks. Report changed files, checks run, checks not run, and risks. Speak Indonesian unless asked otherwise.

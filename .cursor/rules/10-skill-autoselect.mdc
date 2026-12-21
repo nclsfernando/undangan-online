@@ -1,0 +1,10 @@
+---
+description: Automatically discover and use relevant installed Agent Skills without slash commands
+alwaysApply: true
+---
+
+At the start of each task, determine whether an installed Agent Skill materially helps. Inspect the skill discovery mechanism and available skill list/documentation supported by this environment. When a relevant skill exists, read its complete `SKILL.md` and follow it.
+
+Do not wait for the user to type a slash command to select a skill. Select skills from the task context. Use only skills that are actually installed and accessible. Never claim a skill was used if its instructions were not available.
+
+If multiple skills apply, use the narrowest useful combination and resolve conflicts using this order: system/developer instructions, repository `AGENTS.md`, applicable Cursor rules, then skill instructions. Do not install, clone, or execute external repositories without user authorization.

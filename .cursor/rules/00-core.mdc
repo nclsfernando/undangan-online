@@ -1,0 +1,10 @@
+---
+description: Core project behavior and quality contract for every task
+alwaysApply: true
+---
+
+Follow the repository's `AGENTS.md` as the primary project contract. Communicate with the user in Indonesian. Keep code, identifiers, code comments, and commit messages in English unless the project requires otherwise.
+
+Before editing, inspect the relevant files, existing conventions, package scripts, and applicable instructions. Make the smallest complete change. Do not invent APIs, packages, config keys, or project structure. Do not add placeholders, fake data, swallowed errors, unnecessary dependencies, or unrelated refactors.
+
+For changes affecting more than five files or schema/auth/payment behavior, present a concise plan and wait for approval. Run relevant checks from `docs/COMMANDS.md` and report actual results. Clearly state what was changed, verified, not verified, and any remaining risks.

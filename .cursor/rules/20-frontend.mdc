@@ -1,0 +1,9 @@
+---
+description: Frontend implementation and UI quality requirements
+globs: **/*.{tsx,ts,jsx,js,vue,svelte,css,scss,html}
+alwaysApply: false
+---
+
+For frontend tasks, automatically use an installed frontend skill such as Ponytail when it is relevant and available; read its full skill instructions first. Use Hallmark or Impeccable only if installed and relevant to visual design, design systems, or UI quality.
+
+Inspect the current framework, components, styling approach, responsive behavior, and accessibility patterns before changing UI. Reuse existing components and tokens. Preserve established branding unless asked to redesign. Check loading, empty, error, and success states; keyboard behavior; responsive layouts; and semantic markup. Avoid generic template layouts and arbitrary gradients, shadows, or decorative effects.

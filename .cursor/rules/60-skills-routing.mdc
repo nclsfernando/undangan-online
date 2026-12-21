@@ -1,0 +1,22 @@
+---
+description: Task-based routing to installed GitHub Agent Skills and subagents
+alwaysApply: true
+---
+
+## Automatic skill routing
+Do not require slash commands for skill selection. For every task, inspect which skills/subagents are actually installed and accessible, then select relevant ones by task:
+
+- Frontend implementation, responsive UI, component work: prefer installed `ponytail` or another frontend engineering skill.
+- Visual direction, design system, typography, layout polish, UI critique: prefer installed `hallmark` and/or `impeccable` when relevant.
+- Planning, debugging, test-first workflow, code review: prefer installed `superpowers` skills when relevant.
+- WordPress, WooCommerce, PHP: use installed WordPress/e-commerce skills when relevant.
+- Database, API, automation, security, performance: use the corresponding installed specialist skill when available.
+
+## Mandatory discovery
+1. Check the environment's actual installed skills/agent registry and documented skill locations.
+2. Read the complete instructions for each selected skill before acting.
+3. If a named skill is absent, say it is unavailable and continue with repository rules and general engineering practices.
+4. Do not fabricate skill names, paths, commands, MCP tools, or installation status.
+5. A GitHub repository URL is not itself an installed skill. Do not clone or execute code from it without authorization.
+
+`AGENTS.md` is the primary repository contract. Tell subagents to follow it. Avoid unnecessary skill loading when the task does not benefit from a specialist.

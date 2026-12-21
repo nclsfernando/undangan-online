@@ -1,0 +1,25 @@
+---
+description: Isi otomatis dokumen proyek dari brief, lalu berhenti untuk diperiksa
+alwaysApply: true
+---
+
+# Aturan isi otomatis
+
+- File yang memuat baris STATUS: EMPTY belum diisi.
+- Saat user memberi brief proyek, isi berurutan: research.md, PRD.md, flow.md, README.md.
+- Ikuti heading kerangka yang ada dan jangan hapus heading.
+- Setelah sebuah file terisi, hapus baris STATUS: EMPTY di file itu.
+- AGENTS.md, DESIGN.md, dan skill adalah acuan tetap. Baca sebagai konteks, jangan diubah.
+- Jika brief bertentangan dengan AGENTS.md atau DESIGN.md, tanyakan ke user dulu.
+- Jika brief kurang jelas, ajukan maksimal 3 pertanyaan dulu sebelum mengisi.
+- Jangan menimpa file yang sudah terisi kecuali diminta.
+- Jangan menulis kode sebelum PRD.md terisi dan disetujui user.
+- Jangan mengarang fakta. Tandai tebakan dengan kata ASUMSI.
+
+# Pemeriksaan sebelum push (wajib)
+
+- Setelah mengisi dokumen, tampilkan ringkasan: file yang diisi, daftar ASUMSI, dan pertanyaan yang masih terbuka. Lalu BERHENTI dan tunggu user memeriksa.
+- JANGAN menjalankan git commit, git push, atau gh repo create dengan --push.
+- Commit dan push hanya lewat user menjalankan .\scripts\safe-push.ps1.
+- Jika user berkata isinya sudah oke, ingatkan untuk menjalankan .\scripts\safe-push.ps1.
+- Jika folder .githooks ada tetapi hook belum aktif, ingatkan user menjalankan .\scripts\setup-hooks.ps1.

@@ -1,0 +1,9 @@
+---
+description: Backend, API, database, and integration safety
+globs: **/*.{php,py,rb,go,rs,java,kt,cs,sql,prisma}
+alwaysApply: false
+---
+
+For backend and data tasks, inspect routes, schemas, migrations, validation, authorization, error handling, and existing tests before editing. Verify external API/library behavior using current official docs or available documentation tools.
+
+Never guess business rules, permissions, payment behavior, destructive operations, or data retention. Protect secrets and personal data. Validate inputs at trust boundaries, enforce authorization server-side, and use safe parameterized database access. Add or update tests for meaningful behavior changes.
