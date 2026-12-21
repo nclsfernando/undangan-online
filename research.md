@@ -1,47 +1,62 @@
-# Research
+# Research — Undangan Online
 
-## Latar belakang
+## Ringkasan produk
+Platform web untuk membuat undangan digital, mengelola tamu dan RSVP, menerima hadiah/donasi digital, serta mengatur registrasi dan QR check-in. Setiap acara memiliki halaman dan tautan unik, misalnya `domainanda.id/nama-acara`.
 
-Platform web untuk membuat undangan digital, mengelola tamu dan RSVP, menerima hadiah atau donasi digital, serta check-in acara. Setiap acara punya halaman dan tautan unik (contoh: `domainanda.id/nama-acara`).
+Dua model komersial:
+- **Per acara:** pembayaran satu kali untuk masa aktif tertentu.
+- **Organizer SaaS:** langganan bulanan/tahunan untuk WO, EO, komunitas, dan perusahaan yang mengelola banyak acara.
 
-Model penawaran: paket per acara, atau langganan bulanan/tahunan untuk wedding organizer, event organizer, komunitas, dan perusahaan.
+## Segmen pengguna
+1. Individu/keluarga: pernikahan, ulang tahun, aqiqah, syukuran, wisuda, reuni.
+2. WO/EO: banyak acara, template bersama, branding, tim dan laporan.
+3. Perusahaan/komunitas: seminar, konferensi, pelatihan, gathering, registrasi peserta.
+4. Petugas acara: validasi tiket/undangan dan check-in.
+5. Tamu: membuka undangan, RSVP, melihat informasi acara.
 
-Rincian lengkap: [docs/KONSEP.md](docs/KONSEP.md).
+## Kebutuhan dan pekerjaan pengguna
+- Membuat halaman undangan yang terlihat baik di ponsel.
+- Mengirim tautan personal dan membatasi kuota tamu/pendamping.
+- Mengetahui siapa yang merespons dan estimasi kehadiran.
+- Mempercepat penerimaan tamu dengan QR dan pencarian manual.
+- Mengelola banyak acara dan anggota tim dalam satu tempat.
+- Menjaga privasi data tamu dan konten acara.
+
+## Diferensiasi produk yang perlu diuji
+- Satu platform untuk acara personal dan event profesional.
+- Template modular: jenis acara memberi rekomendasi awal, bukan membatasi konten.
+- Dukungan lintas budaya/agama dan konten yang sepenuhnya dapat disunting.
+- Personalisasi tamu, RSVP, QR check-in, dan laporan dalam satu alur.
+- Multi-tenant SaaS untuk organizer dengan branding dan manajemen tim.
 
 ## Kompetitor dan referensi
-
-Harga dapat berubah. "Dicek" berarti dibaca dari situs resmi pada 21 Desember 2026.
-
-| Produk | Sorotan | Harga | Status |
+Harga dan fitur di bawah merupakan catatan awal yang perlu diverifikasi ulang sebelum keputusan bisnis. Data awal yang tercatat di dokumen sebelumnya:
+| Produk | Sorotan | Harga/catatan | Status catatan |
 |---|---|---|---|
-| [Wevitation](https://www.wevitation.com/) | QR, RSVP, kado, event planner, AI | Gratis 14 hari (25 tamu); Premium Rp69.000, aktif selamanya | Dicek |
-| [Our Wedding Link](https://our-wedding.link/) | 95+ desain, editor drag-and-drop, buku tamu digital | Rp50.000 sampai Rp280.000, aktif selamanya | Dicek |
-| [Katsudoto](https://katsudoto.id/) | Smart WhatsApp, sesi/pax, check-in selfie | - | Belum dicek |
-| [Mengoendang](https://mengoendang.com/) | 170+ tema, blast WhatsApp 800 tamu | Sampai Rp299.999 | Belum dicek |
-| [Linkundangan](https://www.linkundangan.com/) | Buat cepat via HP, reseller | Premium Rp50.000, 1,5 tahun | Belum dicek |
-| [Undangan Digital ID](https://undangandigital.id/) | Dibantu pengerjaan | Rp79.000 sampai Rp99.000, 1 tahun | Belum dicek |
-| [ChungDoi](https://chungdoi.com/id) | Multibahasa, ganti desain tanpa ubah tautan | Uji coba 3 hari | Belum dicek |
+| Wevitation | QR, RSVP, kado, event planner, AI | Gratis 14 hari (25 tamu); Premium Rp69.000, aktif selamanya | Pernah dicek |
+| Our Wedding Link | 95+ desain, editor drag-and-drop, buku tamu digital | Rp50.000–Rp280.000, aktif selamanya | Pernah dicek |
+| Katsudoto | Smart WhatsApp, sesi/pax, check-in selfie | Belum dicatat | Belum diverifikasi |
+| Mengoendang | 170+ tema, blast WhatsApp 800 tamu | Sampai Rp299.999 | Belum diverifikasi |
+| Linkundangan | Buat via HP, reseller | Premium Rp50.000, 1,5 tahun | Belum diverifikasi |
+| Undangan Digital ID | Dibantu pengerjaan | Rp79.000–Rp99.000, 1 tahun | Belum diverifikasi |
+| ChungDoi | Multibahasa, ganti desain tanpa ubah tautan | Uji coba 3 hari | Belum diverifikasi |
 
-Fitur yang dianggap wajib untuk versi lengkap:
+## Hipotesis dan validasi
+- **Hipotesis:** pelanggan organizer bersedia membayar langganan untuk mengelola beberapa acara, bukan hanya membeli halaman undangan satuan.
+- **Hipotesis:** QR check-in dan laporan lebih bernilai bagi seminar/EO daripada acara keluarga kecil.
+- **Hipotesis:** personalisasi tamu dan RSVP menjadi fitur pembeda yang dirasakan pelanggan.
+- Validasi melalui wawancara individu, WO/EO, dan penyelenggara seminar; uji kesediaan membayar, jumlah acara per bulan, volume tamu, kebutuhan branding, dan kanal pengiriman.
 
-- Tamu: nama per tautan, kuota, grup sesi, kirim massal WhatsApp.
-- Hari-H: QR check-in, rekap RSVP, Google Maps dan Calendar.
-- Konten: galeri, hitung mundur, musik, ucapan, live streaming, amplop digital atau wishlist.
-- Masa aktif: melewati tanggal acara (selamanya, atau minimal 6-12 bulan).
+## Risiko dan batasan
+- Harga usulan perlu diuji terhadap kompetitor dan biaya layanan pihak ketiga.
+- WhatsApp/SMS, domain, storage, email, dan payment gateway dapat menambah biaya.
+- Data tamu, foto, lokasi, RSVP, dan transaksi memerlukan kontrol akses, retensi, serta kepatuhan privasi.
+- Check-in offline tidak termasuk MVP awal; siapkan prosedur cadangan manual/unduhan bila diperlukan.
+- Hindari menyimpan data kartu; gunakan penyedia pembayaran yang sesuai.
 
-## Temuan penting
-
-Belum ada temuan riset pengguna. Harga usulan (Bronze Rp99.000-249.000 untuk 30 hari) lebih tinggi dan lebih singkat daripada dua kompetitor yang sudah dicek; perlu ditinjau.
-
-Arah dari konsep:
-
-- Sistem netral terhadap agama dan budaya; semua teks dan susunan acara dapat diubah.
-- Biaya pihak ketiga (WhatsApp/SMS, domain, payment gateway) dinyatakan terpisah jika tidak termasuk paket.
-- Data kartu pembayaran tidak disimpan di sistem.
-
-## Risiko dan asumsi
-
-- ASUMSI: pasar awal adalah Indonesia (harga Rupiah, sapaan Bahasa Indonesia).
-- ASUMSI: data tamu termasuk data pribadi, sehingga kewajiban UU Pelindungan Data Pribadi perlu diperiksa.
-- ASUMSI: integrasi WhatsApp resmi butuh persetujuan penyedia dan berbiaya per pesan.
-- Risiko: QR check-in bergantung pada koneksi di lokasi acara; mode offline baru direncanakan bertahap.
+## Keputusan yang belum dibuat
+- Stack dan penyedia hosting/database.
+- Payment gateway dan kanal pesan resmi.
+- Apakah amplop digital hanya menampilkan rekening/tautan atau memproses transaksi.
+- Detail paket, kuota, batas storage, biaya pesan, dan masa aktif final.
+- Kebijakan retensi, penghapusan, dan arsip data.
