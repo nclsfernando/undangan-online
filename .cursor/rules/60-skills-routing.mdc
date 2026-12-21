@@ -1,22 +1,23 @@
 ---
-description: Task-based routing to installed GitHub Agent Skills and subagents
+description: Automatic task-based routing to installed Agent Skills and subagents
 alwaysApply: true
 ---
 
-## Automatic skill routing
-Do not require slash commands for skill selection. For every task, inspect which skills/subagents are actually installed and accessible, then select relevant ones by task:
+## Automatic routing
+Do not require slash commands for routine skill selection. At the start of a task, inspect which skills and subagents are actually installed and accessible. Read the complete instructions of each selected skill before using it.
 
-- Frontend implementation, responsive UI, component work: prefer installed `ponytail` or another frontend engineering skill.
-- Visual direction, design system, typography, layout polish, UI critique: prefer installed `hallmark` and/or `impeccable` when relevant.
-- Planning, debugging, test-first workflow, code review: prefer installed `superpowers` skills when relevant.
-- WordPress, WooCommerce, PHP: use installed WordPress/e-commerce skills when relevant.
-- Database, API, automation, security, performance: use the corresponding installed specialist skill when available.
+- Product discovery, requirements, user journeys: product-design/product-research skills when installed.
+- Frontend implementation, responsive UI, component architecture, accessibility: **Ponytail** when installed and relevant.
+- Visual direction, design systems, typography, layout critique: Hallmark and/or Impeccable when installed and relevant.
+- Planning, debugging, test-first workflows, code review: Superpowers when installed and relevant.
+- Database, API, security, payment, automation, and integrations: the relevant installed specialist skills.
 
-## Mandatory discovery
-1. Check the environment's actual installed skills/agent registry and documented skill locations.
-2. Read the complete instructions for each selected skill before acting.
-3. If a named skill is absent, say it is unavailable and continue with repository rules and general engineering practices.
-4. Do not fabricate skill names, paths, commands, MCP tools, or installation status.
-5. A GitHub repository URL is not itself an installed skill. Do not clone or execute code from it without authorization.
-
-`AGENTS.md` is the primary repository contract. Tell subagents to follow it. Avoid unnecessary skill loading when the task does not benefit from a specialist.
+## Rules
+1. Select the narrowest useful combination; do not load every skill for every task.
+2. Check the environment's actual skill registry and supported skill paths.
+3. Read the full `SKILL.md` for every selected skill.
+4. If a named skill is unavailable, say so briefly and continue with `AGENTS.md` and normal engineering practices.
+5. Never fabricate skill names, paths, commands, tools, or installation status.
+6. A routing rule does not install a skill. A GitHub repository URL is not proof that a skill is installed.
+7. Any subagent must follow `AGENTS.md`; use subagents only when they provide a distinct, useful review or workstream.
+8. Resolve conflicts using platform instructions, explicit user requirements, `AGENTS.md`, applicable Cursor rules, then skill instructions.
