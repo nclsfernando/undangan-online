@@ -23,3 +23,13 @@ Platform SaaS berbasis web untuk membuat undangan digital, mengelola tamu dan RS
 
 ## Running locally
 Belum tersedia. Framework, dependency, dan instruksi setup akan ditambahkan setelah keputusan teknologi dan implementasi dimulai.
+
+## AI-assisted development rules (Cursor)
+
+Project-wide AI coding instructions and quality guardrails:
+- [AGENTS.md](AGENTS.md) — master project contract, security/privacy invariants, workflow, and verification requirements.
+- [Anti-Slop rule](.cursor/rules/00-core-anti-slop.mdc) — blocks placeholders, invented APIs, generic AI UI, fake data, and unverified claims.
+- [Frontend + Ponytail routing](.cursor/rules/20-frontend.mdc) — discovers and uses Ponytail when it is actually installed; defines responsive and accessibility expectations.
+- [Automatic skill routing](.cursor/rules/60-skills-routing.mdc) — selects relevant installed skills without requiring slash commands and explicitly avoids claiming unavailable skills.
+
+**Note:** These files configure project instructions; they do not install Ponytail or other external skills. Cursor must have the relevant skill installed and accessible for it to be loaded.
