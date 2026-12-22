@@ -1,0 +1,277 @@
+
+.template-preview-page {
+  min-height: 100vh;
+  background: #f7f5f1;
+  color: #24221f;
+  font-family: Inter, sans-serif;
+}
+
+.template-preview-header {
+  height: 76px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #e8e4dd;
+}
+
+.template-preview-brand {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #24221f;
+  text-decoration: none;
+}
+
+.template-preview-brand span {
+  color: #b68a48;
+}
+
+.template-back-link {
+  color: #625d55;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.template-preview-content {
+  width: min(100% - 32px, 850px);
+  margin: 0 auto;
+  padding: 55px 0 80px;
+}
+
+.template-preview-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.template-preview-heading > span {
+  color: #a17b43;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.template-preview-heading h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 400;
+  margin: 12px 0;
+}
+
+.template-preview-heading p {
+  color: #817b72;
+  font-size: 14px;
+}
+
+.wedding-sample {
+  width: 100%;
+  max-width: 600px;
+  min-height: 650px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 35px;
+  text-align: center;
+  overflow: hidden;
+  position: relative;
+  background: #e8dfd0;
+  box-shadow: 0 20px 60px rgba(0,0,0,.10);
+}
+
+.wedding-sample::before {
+  content: '';
+  position: absolute;
+  inset: 15px;
+  border: 1px solid currentColor;
+  opacity: .35;
+  pointer-events: none;
+}
+
+.wedding-sample-overlay {
+  position: relative;
+  z-index: 1;
+}
+
+.wedding-eyebrow,
+.wedding-location {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 4px;
+}
+
+.wedding-sample h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(36px, 7vw, 58px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 25px 0;
+}
+
+.wedding-sample h2 span {
+  font-style: italic;
+}
+
+.wedding-divider {
+  width: 55px;
+  height: 1px;
+  background: currentColor;
+  margin: 25px auto;
+  opacity: .6;
+}
+
+.wedding-sample p {
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+/* Classic */
+.wedding-classic {
+  background: #e9dfcf;
+  color: #51402e;
+}
+
+.wedding-classic::before {
+  inset: 25px;
+  border: 2px solid #9e805b;
+}
+
+/* Modern */
+.wedding-modern {
+  background: #d8d0ca;
+  color: #292522;
+  font-family: Arial, sans-serif;
+}
+
+.wedding-modern h2 {
+  font-family: Arial, sans-serif;
+  font-weight: 300;
+  letter-spacing: -3px;
+}
+
+/* Floral */
+.wedding-floral {
+  background: #e9dce0;
+  color: #754c5b;
+}
+
+.wedding-floral::before {
+  border-style: dashed;
+  border-radius: 45%;
+  inset: 30px;
+}
+
+/* Minimal */
+.wedding-minimal {
+  background: #f1f0eb;
+  color: #33332f;
+}
+
+.wedding-minimal::before {
+  inset: 45px;
+  border: none;
+  border-top: 1px solid;
+  border-bottom: 1px solid;
+}
+
+/* Golden */
+.wedding-golden {
+  background: #28241d;
+  color: #d9b878;
+}
+
+.wedding-golden::before {
+  border: 1px solid #b18b4e;
+}
+
+/* Garden */
+.wedding-garden {
+  background: #dce5d8;
+  color: #405b43;
+}
+
+.wedding-garden::before {
+  border-radius: 48% 48% 10px 10px;
+  inset: 30px;
+}
+
+.template-preview-actions {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 35px;
+}
+
+.template-use-button,
+.template-other-button {
+  min-height: 48px;
+  padding: 0 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: .2s ease;
+}
+
+.template-use-button {
+  background: #292720;
+  color: white;
+}
+
+.template-use-button:hover {
+  background: #a17b43;
+}
+
+.template-other-button {
+  border: 1px solid #d6d0c6;
+  color: #514c44;
+}
+
+.template-other-button:hover {
+  background: #ebe7df;
+}
+
+@media (max-width: 600px) {
+  .template-preview-header {
+    height: 65px;
+    padding: 0 18px;
+  }
+
+  .template-preview-brand {
+    font-size: 18px;
+  }
+
+  .template-back-link {
+    font-size: 12px;
+  }
+
+  .template-preview-content {
+    padding-top: 40px;
+  }
+
+  .wedding-sample {
+    min-height: 520px;
+    padding: 25px;
+  }
+
+  .wedding-sample::before {
+    inset: 12px;
+  }
+
+  .template-preview-actions {
+    flex-direction: column;
+  }
+
+  .template-use-button,
+  .template-other-button {
+    width: 100%;
+  }
+}
+

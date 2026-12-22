@@ -1,0 +1,446 @@
+﻿@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel+Decorative&family=EB+Garamond&family=Great+Vibes&family=Jost&family=Lora&family=Marcellus&family=Parisienne&family=Quattrocento&family=Tenor+Sans&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Pinyon+Script&family=Playfair+Display:wght@400;500;600;700&display=swap');
+
+:root {
+  --builder-ink: #29251f;
+  --builder-muted: #81796f;
+  --builder-gold: #ad8b58;
+  --builder-line: #e9e2d8;
+}
+
+.builder-page { min-height: 100vh; background: #f6f4f0; color: var(--builder-ink); font-family: 'DM Sans', sans-serif; }
+.builder-header { height: 72px; background: rgba(255,255,255,.94); border-bottom: 1px solid #ece7df; padding: 0 5.5%; display: flex; align-items: center; justify-content: space-between; }
+.builder-header a { text-decoration: none; color: inherit; }
+.builder-header .brand { font: 700 19px 'DM Sans', sans-serif; letter-spacing: 2px; }
+.builder-header .brand span { color: #b28c53; }
+.builder-header > span { font-size: 9px; letter-spacing: 3px; color: #a4865a; }
+.builder-header > a:last-child { font-size: 12px; color: #71695f; }
+.builder-template-section { padding: 42px 7% 10px; }
+.builder-section-heading { text-align: center; margin-bottom: 24px; }
+.eyebrow { color: #a4865a; font-size: 9px; letter-spacing: 3px; font-weight: 700; }
+.builder-section-heading h2 { font: 500 31px 'Playfair Display', serif; margin: 9px 0 7px; }
+.builder-section-heading > p:last-child { color: #888076; font-size: 12px; }
+.builder-template-grid { display: grid; grid-template-columns: repeat(6, minmax(0,1fr)); gap: 12px; max-width: 1250px; margin: auto; }
+.builder-template-card { min-height: 126px; padding: 16px 14px; border: 1px solid #e8e2d9; border-radius: 3px; background: #fff; cursor: pointer; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; text-align: left; color: #38332d; transition: .22s ease; }
+.builder-template-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px #30271912; }
+.builder-template-card.active { outline: 1px solid #ad8b58; border-color: #ad8b58; box-shadow: 0 8px 24px #7d60301c; }
+.builder-template-symbol { font: 28px Georgia,serif; color: #ad8b58; line-height: 1; }
+.builder-template-category { color: #9a9186; font-size: 8px; letter-spacing: 1.7px; text-transform: uppercase; }
+.builder-template-card strong { font: 600 12px 'Playfair Display',serif; }
+.builder-template-card small { color: #9b7847; font-size: 9px; }
+.template-choice-2 .builder-template-symbol { color: #b77e88; }
+.template-choice-3 .builder-template-symbol { color: #a77d7c; }
+.template-choice-4 .builder-template-symbol { color: #666; }
+.template-choice-5 .builder-template-symbol { color: #a78645; }
+.template-choice-6 .builder-template-symbol { color: #77876d; }
+
+.builder-layout { display: grid; grid-template-columns: minmax(320px,.82fr) minmax(420px,1.18fr); gap: clamp(28px,5vw,72px); padding: 42px 7% 80px; align-items: start; max-width: 1600px; margin: auto; }
+.builder-form { background: #fff; padding: clamp(24px,3vw,42px); border: 1px solid #eee9e2; box-shadow: 0 12px 40px #30271908; }
+.builder-form h1 { font: 500 34px 'Playfair Display',serif; margin: 10px 0 6px; }
+.builder-subtitle { font-size: 11px; color: #8a837a; margin-bottom: 28px; line-height: 1.7; }
+.form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 17px; min-width: 0; }
+.form-group label { font-size: 10px; font-weight: 700; color: #514b43; }
+.form-group input, .form-group textarea { width: 100%; box-sizing: border-box; border: 1px solid #e8e3dc; border-radius: 2px; padding: 12px 13px; background: #fdfcfb; color: #39342e; font: 12px 'DM Sans',sans-serif; outline: none; transition: border .2s,box-shadow .2s; }
+.form-group input:focus, .form-group textarea:focus { border-color: #b49361; box-shadow: 0 0 0 3px #b4936117; }
+.form-group textarea { resize: vertical; line-height: 1.6; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.builder-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 25px; }
+.builder-save { min-height: 47px; border: 1px solid #26231f; padding: 12px; background: #26231f; color: white; cursor: pointer; font: 600 10px 'DM Sans',sans-serif; letter-spacing: .6px; transition: .2s; }
+.builder-save:hover { background: #514333; border-color: #514333; }
+.builder-preview-button { background: #ad8b58; border-color: #ad8b58; }
+.builder-preview-button:hover { background: #8f7044; border-color: #8f7044; }
+.builder-preview-button span { margin-left: 5px; }
+.builder-status { color: #55734e; font-size: 11px; margin-top: 15px; }
+.builder-preview { position: sticky; top: 22px; min-width: 0; }
+.preview-heading { display: flex; justify-content: space-between; margin-bottom: 13px; font-size: 9px; letter-spacing: 1.6px; color: #898176; }
+.preview-heading span:first-child { color: #a4865a; font-weight: 700; }
+/* ===== Kertas undangan ===== */
+.invite { --bg:#f8f3e7; --ink:#3d3022; --gold:#9c7a3c; }
+.preview-paper { --bg:#f8f3e7; --ink:#3d3022; --gold:#9c7a3c; container-type:inline-size; width:100%; max-width:540px; margin:auto; padding:3cqw; box-sizing:border-box; background:var(--bg); color:var(--ink); font-family:'Cormorant Garamond',serif; box-shadow:0 2px 4px #2a1d0b1a,0 30px 60px -20px #2a1d0b55; }
+.invitation-artwork { position:relative; isolation:isolate; overflow:hidden; min-height:164cqw; box-sizing:border-box; padding:22cqw 12cqw; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; border:1px solid color-mix(in srgb,var(--gold) 65%,transparent); }
+.invitation-artwork p,.invitation-artwork h2,.invitation-artwork h3 { margin:0; font-weight:500; }
+.orn { position:absolute; z-index:-1; color:var(--gold); pointer-events:none; }
+.monogram { font-size:6.5cqw; line-height:1; color:var(--gold); }
+.monogram i { font:400 6cqw 'Pinyon Script',cursive; margin:0 1.2cqw; }
+.invitation-artwork .preview-kicker { margin-top:4cqw; font-size:4.2cqw; font-style:italic; }
+.invitation-artwork .preview-names { display:flex; flex-direction:column; max-width:100%; margin:3cqw 0 4cqw; font:400 13.5cqw/1.05 'Pinyon Script',cursive; overflow-wrap:anywhere; }
+.preview-names em { font-size:.55em; font-style:normal; color:var(--gold); }
+.orn.divider { position:static; width:40cqw; flex:none; }
+.invitation-artwork .preview-description { margin-top:4cqw; font-size:3.7cqw; line-height:1.55; }
+.preview-date { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; width:100%; margin-top:6cqw; font-size:3.9cqw; line-height:1.35; }
+.preview-date strong { padding:0 5cqw; border-inline:1px solid var(--gold); font-size:13cqw; font-weight:400; line-height:1; font-variant-numeric:lining-nums; }
+.invitation-artwork .preview-time { margin-top:2.5cqw; font-size:3.7cqw; }
+.preview-venue { margin-top:5cqw; }
+.invitation-artwork .preview-venue h3 { font-size:5cqw; font-weight:600; }
+.preview-venue p { font-size:3.4cqw; line-height:1.5; white-space:pre-line; }
+
+/* 1 Classic: bingkai ukir emas */
+.corner { width:27cqw; height:27cqw; }
+.corner.tl { top:2cqw; left:2cqw; } .corner.tr { top:2cqw; right:2cqw; transform:scaleX(-1); }
+.corner.bl { bottom:2cqw; left:2cqw; transform:scaleY(-1); } .corner.br { bottom:2cqw; right:2cqw; transform:scale(-1); }
+/* 2 Modern: lengkung, merah anggur */
+.template-design-2 { --bg:#4a1722; --ink:#f6e6dc; --gold:#d3a27f; }
+.template-design-2 .invitation-artwork { border:0; padding-top:30cqw; }
+.arch { inset:2cqw; width:calc(100% - 4cqw); height:calc(100% - 4cqw); }
+/* 3 Bloom: rangkaian bunga */
+.template-design-3 { --bg:#fbf4ef; --ink:#553b38; --gold:#a86f68; }
+.spray { width:46cqw; height:46cqw; }
+.spray.tl { top:0; left:0; } .spray.br { bottom:0; right:0; transform:rotate(180deg); }
+.spray .bloom { color:#b4646a; }
+/* 4 Minimal: tipografi saja */
+.template-design-4 { --bg:#fdfcf9; --ink:#1f1e1b; --gold:#6f6a5e; }
+.template-design-4 .preview-names { font-family:'Cormorant Garamond',serif; font-size:12cqw; font-weight:400; }
+.template-design-4 .divider { display:none; }
+/* 5 Golden: art deco, hijau botol */
+.template-design-5 { --bg:#0f2a22; --ink:#f1e6c8; --gold:#cfae66; }
+.sunburst { width:46cqw; left:27cqw; }
+.template-design-5 .invitation-artwork { padding-block:30cqw; }
+.template-design-3 .invitation-artwork { padding-bottom:30cqw; }
+.sunburst.top { top:0; transform:scaleY(-1); } .sunburst.bottom { bottom:0; }
+/* 6 Garden: ronce melati */
+.template-design-6 { --bg:#e9ecdf; --ink:#2f4030; --gold:#68784f; }
+.template-design-6 .invitation-artwork { padding-inline:17cqw; }
+.melati { top:0; width:5cqw; }
+.melati.l.m1 { left:2cqw; } .melati.l.m2 { left:8cqw; } .melati.l.m3 { left:14cqw; }
+.melati.r.m1 { right:2cqw; } .melati.r.m2 { right:8cqw; } .melati.r.m3 { right:14cqw; }
+
+@media (max-width: 1050px) {
+  .builder-template-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .builder-layout { grid-template-columns: minmax(280px,.85fr) minmax(360px,1.15fr); gap: 25px; padding-left: 4%; padding-right: 4%; }
+}
+@media (max-width: 780px) {
+  .builder-layout { grid-template-columns: 1fr; padding: 28px 5% 55px; }
+  .builder-preview { position: static; }
+  .builder-template-section { padding: 32px 5% 5px; }
+}
+@media (max-width: 520px) {
+  .builder-header { height: 62px; padding: 0 5%; }
+  .builder-header > span { display: none; }
+  .builder-section-heading h2 { font-size: 26px; }
+  .builder-template-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; }
+  .builder-template-card { min-height: 112px; padding: 13px; }
+  .builder-form { padding: 22px 18px; }
+  .builder-form h1 { font-size: 29px; }
+  .form-row { grid-template-columns: 1fr; gap: 0; }
+  .builder-actions { grid-template-columns: 1fr; }
+}
+
+/* ===== Halaman undangan ===== */
+.invite { min-height:100vh; background:var(--bg); color:var(--ink); font-family:'Cormorant Garamond',serif; text-align:center; }
+.invite .preview-paper { box-shadow:none; }
+.invite section { max-width:460px; margin:auto; padding:56px 24px; border-top:1px solid var(--gold); }
+.invite section h2 { font-size:28px; font-weight:500; margin:0 0 16px; }
+.invite section p { font-size:17px; }
+.invite section a, .gate button { display:inline-block; margin:8px 5px 0; padding:12px 24px; border:1px solid var(--gold); border-radius:999px; background:var(--bg); color:var(--ink); font:600 16px 'Cormorant Garamond',serif; text-decoration:none; cursor:pointer; }
+.countdown { display:grid; grid-template-columns:repeat(4,1fr); }
+.countdown p { margin:0; }
+.countdown strong { display:block; font-size:36px; font-weight:400; font-variant-numeric:tabular-nums lining-nums; }
+.gate { position:fixed; inset:0; z-index:10; display:grid; place-items:center; overflow:hidden; transition:visibility 0s 1.4s; }
+.door { position:absolute; top:0; bottom:0; width:50%; background:var(--bg); border:1px solid var(--gold); box-shadow:inset 0 0 0 9px var(--bg), inset 0 0 0 10px var(--gold); box-sizing:border-box; transition:transform 1.2s cubic-bezier(.7,0,.2,1) .2s; }
+.door-left { left:0; } .door-right { right:0; }
+.gate-card { position:relative; width:min(76vw,330px); padding:64px 20px 40px; background:var(--bg); border:1px solid var(--gold); outline:1px solid var(--gold); outline-offset:6px; border-radius:200px 200px 4px 4px; font-size:17px; transition:opacity .4s; }
+.gate-card h1 { font:400 44px/1.1 'Pinyon Script',cursive; margin:18px 0; overflow-wrap:anywhere; }
+.is-open .gate { visibility:hidden; }
+.is-open .gate-card { opacity:0; }
+.is-open .door-left { transform:translateX(-101%); }
+.is-open .door-right { transform:translateX(101%); }
+.invite-missing { padding:40px; text-align:center; }
+@media (prefers-reduced-motion:reduce) { .door, .gate, .gate-card { transition:none; } }
+
+/* ===== Suasana: tekstur, bunga, gerak ===== */
+.preview-paper, .invite, .door, .gate-card { background-image:radial-gradient(circle at 12% 8%, color-mix(in srgb,var(--gold) 28%,transparent), transparent 40%), radial-gradient(circle at 90% 92%, color-mix(in srgb,var(--gold) 24%,transparent), transparent 42%), repeating-radial-gradient(circle at 37% 61%, #8a6a3a09 0 1px, transparent 1px 4px); }
+.invite { overflow-x:hidden; }
+.spray .bloom, .template-design-1 .spray .bloom { color:#c9867f; }
+.spray { color:#7d8a63; animation:sway 7s ease-in-out infinite alternate; transform-origin:0 0; }
+.spray.br { rotate:180deg; transform:none; transform-origin:center; }
+.template-design-2 .spray .bloom { color:#d98c8c; } .template-design-2 .spray { color:#b9a177; }
+.template-design-1 .spray { width:38cqw; height:38cqw; opacity:.95; }
+.gate .spray { z-index:1; width:min(62vw,300px); height:auto; aspect-ratio:1; transition:opacity .5s; }
+.gate .spray.tl { top:0; left:0; } .gate .spray.br { bottom:0; right:0; }
+.is-open .gate .spray { opacity:0; }
+.gate-card { z-index:2; box-shadow:0 24px 60px -20px #2a1d0b66; animation:rise 1.2s ease both; }
+.gate-card h1, .preview-names, .couple h3 { color:var(--gold); background:linear-gradient(100deg,var(--ink) 35%,var(--gold) 50%,var(--ink) 65%) 0/250% 100%; -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; animation:shine 6s linear infinite; padding-inline:.15em; }
+.gate button { display:flex; flex-direction:column; align-items:center; gap:10px; margin:20px auto 0; border:0; background:none; }
+.seal { display:grid; place-items:center; width:78px; height:78px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#c0504f,#741c24 70%); color:#f8dfb8; font-size:21px; box-shadow:0 0 0 5px #8a2630, 0 8px 18px #0005, inset 0 0 0 3px #f8dfb855; animation:pulse 1.8s ease-in-out infinite; }
+.petals { position:fixed; inset:0; z-index:11; pointer-events:none; overflow:hidden; }
+.petals i { position:absolute; top:-30px; width:14px; height:18px; border-radius:80% 0 80% 0; background:linear-gradient(135deg,#f3c6c0,#c97f7c); opacity:.75; animation:fall linear infinite; }
+.invite section { opacity:0; translate:0 48px; transition:opacity 1s ease, translate 1s ease; border:0; }
+.invite section.seen { opacity:1; translate:0; }
+.couple h3 { font:400 54px/1.3 'Pinyon Script',cursive; margin:8px 0; overflow-wrap:anywhere; }
+.couple > span { font-size:30px; color:var(--gold); }
+.countdown p { margin:0 5px; padding:12px 0; border:1px solid var(--gold); border-radius:40px 40px 6px 6px; }
+@keyframes fall { to { transform:translate(70px,110vh) rotate(540deg); } }
+@keyframes sway { to { rotate:4deg; } }
+.spray.br { animation:none; }
+@keyframes shine { from { background-position:100% 0; } to { background-position:-150% 0; } }
+@keyframes pulse { 50% { transform:scale(1.08); } }
+@keyframes rise { from { opacity:0; translate:0 30px; } }
+@media (prefers-reduced-motion:reduce) { .petals { display:none; } .spray,.seal,.gate-card,.gate-card h1,.preview-names,.couple h3 { animation:none; } .invite section { opacity:1; translate:0; transition:none; } }
+
+/* ===== Miniatur pilihan template ===== */
+.builder-template-grid .builder-template-card { padding:10px; min-width:0; }
+.thumb { display:block; width:100%; align-self:stretch; pointer-events:none; margin-bottom:10px; }
+.thumb .preview-paper { width:100%; padding:5px; box-shadow:none; }
+/* Animasi khusus thumbnail katalog */
+.thumb .preview-names {
+  animation: var(--loop, shine 6s linear infinite) !important;
+}
+
+.thumb .spray {
+  animation: sway 7s ease-in-out infinite alternate !important;
+}
+
+.thumb .preview-paper.template-design-2 .spray {
+  animation: beat 3s ease-in-out infinite !important;
+}
+
+.thumb .preview-paper.template-design-3 .spray {
+  animation: turn 4s ease-in-out infinite alternate !important;
+}
+
+.thumb .preview-paper.template-design-5 .sunburst {
+  animation: glow 2s ease-in-out infinite alternate !important;
+}
+
+.thumb .preview-paper.template-design-6 .melati {
+  animation: swing 3s ease-in-out infinite alternate !important;
+}
+
+/* ===== Tata letak khas tiap template ===== */
+.template-design-2 .invitation-artwork { align-items:flex-start; text-align:left; padding-inline:15cqw; }
+.template-design-2 .preview-names { align-items:flex-start; font-size:16cqw; }
+.template-design-3 .preview-names { justify-content:center; width:66cqw; aspect-ratio:1; border:1px solid var(--gold); outline:1px dashed var(--gold); outline-offset:2cqw; border-radius:50%; font-size:12cqw; }
+.template-design-4 .invitation-artwork { align-items:flex-start; text-align:left; border-width:0 0 0 3cqw; border-color:var(--ink); }
+.template-design-4 .preview-names { align-items:flex-start; font-size:16cqw; text-transform:lowercase; letter-spacing:-.03em; }
+.template-design-4 .preview-date { display:block; } .template-design-4 .preview-date strong { display:block; border:0; padding:0; font-size:32cqw; }
+.template-design-5 .preview-paper, .preview-paper.template-design-5 { clip-path:polygon(9% 0,91% 0,100% 5%,100% 95%,91% 100%,9% 100%,0 95%,0 5%); }
+.template-design-5 .preview-names { font:500 9.5cqw/1.3 'Cormorant Garamond',serif; text-transform:uppercase; letter-spacing:.14em; }
+.preview-paper.template-design-6 { border-radius:50cqw 50cqw 0 0; } .template-design-6 .invitation-artwork { border-radius:50cqw 50cqw 0 0; }
+.template-design-6 .melati { top:22cqw; }
+
+/* ===== Animasi buka berbeda ===== */
+.invite .gate { transition:visibility 0s 2s; }
+.invite .door { transition:all 1.8s cubic-bezier(.7,0,.2,1) .2s; }
+/* 1: pintu berayun 3D */
+.invite.template-design-1 .gate { perspective:1100px; }
+.template-design-1 .door-left { transform-origin:left; } .template-design-1 .door-right { transform-origin:right; }
+.is-open.template-design-1 .door-left { transform:rotateY(-105deg); } .is-open.template-design-1 .door-right { transform:rotateY(105deg); }
+/* 2: tirai naik bergantian */
+.is-open.template-design-2 .door { transform:translateY(-101%); } .is-open.template-design-2 .door-right { transition-delay:.45s; }
+/* 3 dan 6: mekar melingkar */
+.template-design-3 .door, .template-design-6 .door { width:100%; clip-path:circle(150%); }
+.is-open.template-design-3 .door, .is-open.template-design-6 .door { transform:none; clip-path:circle(0%); }
+/* 4: larut */
+.is-open.template-design-4 .door { transform:scale(1.25); opacity:0; }
+/* 5: belah atas bawah */
+.template-design-5 .door { width:100%; height:50%; } .template-design-5 .door-left { bottom:auto; } .template-design-5 .door-right { top:auto; }
+.is-open.template-design-5 .door-left { transform:translateY(-101%); } .is-open.template-design-5 .door-right { transform:translateY(101%); }
+
+/* Isi muncul satu per satu */
+.invite .invitation-artwork > :not(.orn) { animation:rise 1s ease both; }
+.invite .invitation-artwork > :nth-last-child(-n+7) { animation-delay:.9s; }
+.invite .invitation-artwork > :nth-last-child(-n+5) { animation-delay:1.3s; }
+.invite .invitation-artwork > :nth-last-child(-n+3) { animation-delay:1.7s; }
+.invite .preview-names { animation:rise 1s .7s ease both, shine 6s linear infinite !important; }
+.invite .arch path, .invite .sunburst path, .invite .corner path { stroke-dasharray:1200; animation:draw 3.5s .6s ease both; }
+@keyframes draw { from { stroke-dashoffset:1200; } }
+
+/* Partikel berbeda */
+.template-design-4 .petals { display:none; }
+.template-design-5 .petals i { width:7px; height:7px; border-radius:50%; background:#f3d68a; box-shadow:0 0 10px 3px #e8c56a99; animation-direction:reverse; }
+.template-design-6 .petals i { background:linear-gradient(135deg,#fffef6,#b9c79a); border-radius:50%; width:10px; }
+@media (prefers-reduced-motion:reduce) { .invite .invitation-artwork > *, .invite .preview-names, .invite .orn path { animation:none !important; } .invite .door { transition:none; } }
+.template-design-2 .invitation-artwork { padding-top:38cqw; }
+.template-design-2 .preview-date { grid-template-columns:auto auto auto; justify-content:start; gap:3cqw; }
+
+/* ===== Simetris ===== */
+.invite .gate .spray { width:min(46vw,230px); }
+.spray, .spray.br { animation:none; rotate:none; transform-origin:center; }
+.spray.tl { top:0; left:0; transform:none; } .spray.tr { top:0; right:0; transform:scaleX(-1); }
+.spray.bl { bottom:0; left:0; transform:scaleY(-1); } .spray.br { bottom:0; right:0; transform:scale(-1); }
+.invite .gate .spray.tl { top:0; left:0; } .invite .gate .spray.tr { top:0; right:0; } .invite .gate .spray.bl { bottom:0; left:0; } .invite .gate .spray.br { bottom:0; right:0; }
+.preview-paper .spray { width:32cqw; height:32cqw; }
+.preview-paper .invitation-artwork { align-items:center; text-align:center; padding:30cqw 12cqw; min-height:186cqw; }
+.preview-paper.template-design-6 .invitation-artwork { padding-inline:17cqw; }
+.preview-paper .preview-names { align-items:center; }
+.preview-paper .preview-date { display:grid; grid-template-columns:1fr auto 1fr; justify-content:stretch; gap:0; }
+.preview-paper.template-design-3 .preview-names { width:58cqw; font-size:11cqw; }
+.preview-paper.template-design-4 .invitation-artwork { border-width:0 3cqw; }
+.preview-paper.template-design-4 .preview-date { display:flex; flex-direction:column; }
+.preview-paper.template-design-4 .preview-date strong { font-size:22cqw; }
+.builder-template-grid .builder-template-card { align-items:center; justify-content:flex-start; text-align:center; }
+.preview-paper .invitation-artwork { min-height:192cqw; }
+.preview-paper.template-design-3 .invitation-artwork, .preview-paper.template-design-4 .invitation-artwork { padding-block:22cqw; }
+.preview-paper.template-design-3 .preview-names { width:52cqw; font-size:10cqw; margin-block:3cqw; }
+.preview-paper.template-design-4 .preview-date strong { font-size:17cqw; }
+.preview-paper.template-design-4 .preview-names { font-size:13cqw; }
+
+/* ===== Animasi khas tiap template: pintu, isi, partikel, scroll ===== */
+.invite.template-design-2 { --in:fromLeft; } .invite.template-design-3 { --in:bloomIn; } .invite.template-design-4 { --in:focusIn; }
+.invite.template-design-5 { --in:unfold; } .invite.template-design-6 { --in:drop; }
+.invite .invitation-artwork > :not(.orn) { animation-name:var(--in,rise); }
+.invite .preview-names { animation:var(--in,rise) 1s .7s ease both, shine 6s linear infinite !important; }
+.invite.template-design-2 .invitation-artwork > :nth-child(even):not(.orn):not(.preview-names) { animation-name:fromRight; }
+@keyframes fromLeft { from { opacity:0; translate:-70px 0; } }
+@keyframes fromRight { from { opacity:0; translate:70px 0; } }
+@keyframes bloomIn { from { opacity:0; scale:.4; } 70% { scale:1.06; } }
+@keyframes focusIn { from { opacity:0; filter:blur(14px); } }
+@keyframes unfold { from { opacity:0; scale:0 1; letter-spacing:.5em; } }
+@keyframes drop { from { opacity:0; translate:0 -60px; rotate:-4deg; } }
+
+/* Soft Garden: dua daun pintu rebah ke samping */
+.invite.template-design-6 .door { width:50%; clip-path:none; }
+.template-design-6 .door-left { transform-origin:bottom left; } .template-design-6 .door-right { transform-origin:bottom right; }
+.invite.is-open.template-design-6 .door-left { transform:rotate(-90deg); clip-path:none; }
+.invite.is-open.template-design-6 .door-right { transform:rotate(90deg); clip-path:none; }
+
+/* 2: hati melayang naik */
+.invite.template-design-2 .petals i { top:auto; bottom:-30px; background:none; animation-name:up; }
+.template-design-2 .petals i::after { content:'â™¥'; color:#e79a9a; font-size:18px; }
+@keyframes up { to { transform:translate(30px,-115vh); } }
+/* 3: bunga utuh berputar */
+.invite.template-design-3 .petals i { width:24px; height:24px; border-radius:0; background:radial-gradient(circle,#e8c56a 0 3px,transparent 4px), radial-gradient(circle at 50% 22%,#d98c8c 0 5px,transparent 6px), radial-gradient(circle at 77% 41%,#d98c8c 0 5px,transparent 6px), radial-gradient(circle at 66% 73%,#d98c8c 0 5px,transparent 6px), radial-gradient(circle at 34% 73%,#d98c8c 0 5px,transparent 6px), radial-gradient(circle at 23% 41%,#d98c8c 0 5px,transparent 6px); }
+/* 4: lingkaran tipis naik pelan */
+.invite.template-design-4 .petals { display:block; }
+.invite.template-design-4 .petals i { width:26px; height:26px; border-radius:50%; background:none; border:1px solid #6f6a5e; animation-direction:reverse; animation-timing-function:ease-in-out; opacity:.4; }
+.template-design-4 .petals i:nth-child(even) { display:none; }
+/* 6: kuncup melati berayun */
+.invite.template-design-6 .petals i { width:9px; height:18px; background:#fffef4; border:1px solid #9aab7e; border-radius:50%; animation-name:drift; }
+@keyframes drift { 25% { transform:translate(36px,28vh) rotate(30deg); } 50% { transform:translate(-18px,56vh) rotate(-30deg); } 75% { transform:translate(36px,83vh) rotate(30deg); } to { transform:translateY(112vh); } }
+
+/* Bagian muncul saat di-scroll */
+.invite section { transition:all 1.1s ease; }
+.invite.template-design-2 section:not(.seen):nth-of-type(odd) { translate:-80px 0; }
+.invite.template-design-2 section:not(.seen):nth-of-type(even) { translate:80px 0; }
+.invite.template-design-3 section:not(.seen) { translate:0; scale:.7; }
+.invite.template-design-4 section:not(.seen) { translate:0; filter:blur(12px); }
+.invite.template-design-5 section:not(.seen) { translate:0; scale:.2 1; }
+.invite.template-design-6 section:not(.seen) { translate:0 -60px; rotate:-3deg; }
+
+@media (prefers-reduced-motion:reduce) {
+  .invite .petals { display:none !important; }
+  .invite .invitation-artwork > *, .invite .preview-names { animation:none !important; }
+  .invite section { opacity:1 !important; translate:none !important; scale:none !important; rotate:none !important; filter:none !important; transition:none !important; }
+}
+
+/* ===== Identitas tiap template: font, garis, pintu, tombol, gerak ===== */
+.template-design-1 { --body:'Cormorant Garamond'; --script:'Pinyon Script'; --loop:shine 6s linear infinite; --card:rise; }
+.template-design-2 { --body:'Lora'; --script:'Parisienne'; --loop:beat 2.4s 2s ease-in-out infinite; --card:cardTop; }
+.template-design-3 { --body:'EB Garamond'; --script:'Great Vibes'; --loop:floaty 3s 2s ease-in-out infinite alternate; --card:bloomIn; }
+.template-design-4 { --body:'Jost'; --script:'Tenor Sans'; --loop:track 4s 2s ease-in-out infinite alternate; --card:focusIn; }
+.template-design-5 { --body:'Marcellus'; --script:'Cinzel Decorative'; --loop:glow 2.5s ease-in-out infinite alternate; --card:flipIn; }
+.template-design-6 { --body:'Quattrocento'; --script:'Alex Brush'; --loop:swing 4s 2s ease-in-out infinite alternate; --card:drop; }
+.preview-paper, .invite, .invite section a, .invite .gate button { font-family:var(--body),serif; }
+.preview-paper .preview-names, .preview-paper .monogram i, .invite .gate-card h1, .invite .couple h3 { font-family:var(--script),serif; }
+.preview-paper.template-design-5 .preview-names { font-size:8cqw; letter-spacing:.05em; }
+.invite .gate-card { animation-name:var(--card); }
+.invite .gate-card h1, .invite .couple h3 { animation:var(--loop); }
+.invite .preview-names { animation:var(--in,rise) 1s .7s ease both, var(--loop) !important; }
+@keyframes cardTop { from { opacity:0; translate:0 -80px; } }
+@keyframes flipIn { from { opacity:0; transform:perspective(800px) rotateY(90deg); } }
+@keyframes beat { 15% { scale:1.06; } 30% { scale:1; } }
+@keyframes floaty { to { translate:0 -8px; } }
+@keyframes track { to { letter-spacing:.06em; } }
+@keyframes glow { to { filter:drop-shadow(0 0 10px #f3d68a); } }
+@keyframes swing { from { rotate:-2deg; } to { rotate:2deg; } }
+
+/* Garis dan bingkai */
+.preview-paper.template-design-1 .invitation-artwork { border:4px double var(--gold); }
+.preview-paper.template-design-3 .invitation-artwork { border:2px dotted var(--gold); border-radius:6cqw; }
+.preview-paper.template-design-5 .invitation-artwork { border:1px solid var(--gold); outline:1px solid var(--gold); outline-offset:-2cqw; }
+.preview-paper.template-design-6 .invitation-artwork { border:2px dashed var(--gold); }
+.preview-paper.template-design-4 .divider { display:block; }
+.divider.line-4 { stroke-width:4; } .divider.line-6 { stroke-width:6; stroke-linecap:round; stroke-dasharray:0 12; }
+.preview-paper.template-design-2 .preview-date { border-block:1px solid var(--gold); padding-block:2cqw; } .preview-paper.template-design-2 .preview-date strong { border:0; }
+.preview-paper.template-design-3 .preview-date strong { border:2px dotted var(--gold); border-radius:50%; padding:2cqw 3cqw; font-size:9cqw; }
+.preview-paper.template-design-5 .preview-date strong { border-inline:4px double var(--gold); }
+.preview-paper.template-design-6 .preview-date strong { border-inline:2px dashed var(--gold); }
+.invite section::before { content:''; display:block; width:130px; margin:0 auto 32px; border-top:4px double var(--gold); }
+.invite.template-design-2 section::before { width:1px; height:60px; border:0; background:var(--gold); }
+.invite.template-design-3 section::before { border-top:5px dotted var(--gold); }
+.invite.template-design-4 section::before { width:40px; border-top:4px solid var(--ink); }
+.invite.template-design-5 section::before { width:14px; height:14px; border:1px solid var(--gold); rotate:45deg; }
+.invite.template-design-6 section::before { border-top:2px dashed var(--gold); }
+
+/* Permukaan pintu dan bentuk sampul */
+.template-design-1 .door::after { content:''; position:absolute; top:90%; width:18px; height:18px; border-radius:50%; background:var(--gold); }
+.template-design-1 .door-left::after { right:22px; } .template-design-1 .door-right::after { left:22px; }
+.invite.template-design-2 .door { background-image:repeating-linear-gradient(90deg,#2e0a12 0,#66232f 24px,#2e0a12 48px); box-shadow:none; border-width:0 0 8px; }
+.invite.template-design-3 .door { background-image:radial-gradient(circle at 20% 20%,#e7a9a955,transparent 45%),radial-gradient(circle at 80% 75%,#b9c79a66,transparent 45%); box-shadow:none; border:0; }
+.invite.template-design-4 .door { background-image:none; box-shadow:none; border-width:0 1px; }
+.invite.template-design-5 .door { background-image:repeating-linear-gradient(45deg,#cfae6626 0 2px,transparent 2px 18px); }
+.invite.template-design-6 .door { background-image:repeating-linear-gradient(45deg,#68784f40 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,#68784f40 0 1px,transparent 1px 22px); }
+.invite.template-design-2 .gate-card { border-radius:999px; padding-block:76px 56px; }
+.invite.template-design-3 .gate-card { border-radius:50%/38%; border-style:dotted; outline:0; padding-block:70px 56px; }
+.invite.template-design-4 .gate-card { border-radius:0; border-width:3px 0; border-color:var(--ink); outline:0; box-shadow:none; }
+.invite.template-design-5 .gate-card { border-radius:0; outline:0; border:6px double var(--gold); }
+.invite.template-design-6 .gate-card { border-radius:130px 0; border-style:dashed; outline:0; }
+
+/* Tombol: 1 segel lilin, 2 pil, 3 bunga, 4 garis bawah, 5 wajik, 6 daun */
+.invite.template-design-2 .seal, .invite.template-design-4 .seal { display:none; }
+.invite.template-design-2 .gate button, .invite.template-design-2 section a { background:var(--gold); color:#3a0f19; padding:14px 34px; border:0; border-radius:99px; }
+.invite.template-design-2 .gate button { animation:beat 2.4s infinite; }
+.invite.template-design-3 .seal { border-radius:0; box-shadow:none; width:96px; height:96px; color:#5a2a2a; background:radial-gradient(circle,#fbe3a6 0 22px,transparent 23px),radial-gradient(circle at 50% 22%,#e0959a 0 22px,transparent 23px),radial-gradient(circle at 77% 41%,#e0959a 0 22px,transparent 23px),radial-gradient(circle at 66% 73%,#e0959a 0 22px,transparent 23px),radial-gradient(circle at 34% 73%,#e0959a 0 22px,transparent 23px),radial-gradient(circle at 23% 41%,#e0959a 0 22px,transparent 23px); }
+.invite.template-design-3 section a { border:2px dotted var(--gold); border-radius:18px; }
+.invite.template-design-4 .gate button, .invite.template-design-4 section a { border:0; border-bottom:2px solid var(--ink); border-radius:0; background:none; padding:8px 2px; letter-spacing:.08em; }
+.invite.template-design-4 .gate button::after { content:'â†’'; animation:nudge 1s ease-in-out infinite alternate; }
+@keyframes nudge { to { translate:8px 0; } }
+.invite.template-design-5 .seal { width:92px; height:92px; border-radius:0; box-shadow:none; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); background:linear-gradient(135deg,#f6e3a8,#a8843c); color:#0f2a22; animation:glow 1.6s infinite alternate; }
+.invite.template-design-5 section a { border-radius:0; border:4px double var(--gold); }
+.invite.template-design-6 .seal { border-radius:50% 0; background:linear-gradient(135deg,#8ca06c,#48603a); color:#fffef4; box-shadow:none; animation:swing 2s ease-in-out infinite alternate; }
+.invite.template-design-6 section a { border-radius:22px 0; }
+
+/* Bentuk hitung mundur */
+.invite.template-design-2 .countdown p { border-radius:50%; aspect-ratio:1; align-content:center; }
+.invite.template-design-3 .countdown p { border:2px dotted var(--gold); border-radius:50% 50% 50% 0; }
+.invite.template-design-4 .countdown p { border-width:0 0 2px; border-radius:0; }
+.invite.template-design-5 .countdown p { border:4px double var(--gold); border-radius:0; }
+.invite.template-design-6 .countdown p { border-style:dashed; border-radius:30px 0; }
+
+/* Gerak ornamen */
+.invite.template-design-2 .spray { animation:beat 3s ease-in-out infinite; }
+.invite.template-design-3 .spray { animation:turn 4s ease-in-out infinite alternate; }
+.invite .spray.tl, .invite .spray.br { --r:6deg; } .invite .spray.tr, .invite .spray.bl { --r:-6deg; }
+.invite.template-design-5 .sunburst { animation:glow 2s ease-in-out infinite alternate; }
+.invite.template-design-6 .melati { transform-origin:top; animation:turn 3s ease-in-out infinite alternate; }
+.invite .melati.l { --r:4deg; } .invite .melati.r { --r:-4deg; }
+@keyframes turn { to { rotate:var(--r); } }
+
+@media (prefers-reduced-motion:reduce) { .invite *, .invite *::after { animation:none !important; } }
+.gate { container-type:inline-size; }
+.invite .gate .orn { z-index:1; transition:opacity .5s; }
+.invite.is-open .gate .orn { opacity:0; }
+.invite.template-design-4 .gate button { flex-direction:row; justify-content:center; width:max-content; margin-inline:auto; }
+.invite .petals { opacity:.65; }
+
+/* ===== RSVP ===== */
+.invite { --radius:2px; --rule:solid; --w:1px; }
+.invite.template-design-2 { --radius:99px; }
+.invite.template-design-3 { --radius:18px; --rule:dotted; --w:2px; }
+.invite.template-design-4 { --radius:0; --w:2px; }
+.invite.template-design-5 { --radius:0; --rule:double; --w:4px; }
+.invite.template-design-6 { --radius:20px 0; --rule:dashed; }
+.rsvp form, .rsvp label { display:grid; gap:12px; }
+.rsvp input, .rsvp select, .rsvp textarea, .rsvp button, .rsvp .gift, .rsvp li { box-sizing:border-box; border:var(--w) var(--rule) var(--gold); border-radius:var(--radius); background:transparent; color:inherit; font:16px var(--body),serif; padding:12px 16px; }
+.rsvp textarea, .rsvp .gift, .rsvp li { border-radius:min(16px, var(--radius)); }
+.template-design-4 .rsvp input, .template-design-4 .rsvp textarea { border-width:0 0 2px; }
+.rsvp option { color:#222; }
+.rsvp button { cursor:pointer; }
+.rsvp-choice { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+.rsvp button[aria-pressed="true"], .rsvp button[type="submit"] { background:var(--gold); color:var(--bg); font-weight:600; }
+.rsvp .gift strong { display:block; font-size:22px; overflow-wrap:anywhere; }
+.wishes { list-style:none; padding:0; display:grid; gap:10px; text-align:left; }
+.wishes strong { display:block; }
+
+/* ===== Ukuran nama menyesuaikan panjangnya, tanpa memotong kata ===== */
+.template-design-1 { --size:13.5cqw; --k:.48; --room:74cqw; }
+.template-design-2 { --size:14cqw; --k:.55; --room:70cqw; }
+.template-design-3 { --size:10cqw; --k:.5; --room:42cqw; }
+.template-design-4 { --size:13cqw; --k:.6; --room:72cqw; }
+.template-design-5 { --size:8cqw; --k:.9; --room:72cqw; }
+.template-design-6 { --size:13.5cqw; --k:.48; --room:64cqw; }
+.preview-paper .invitation-artwork .preview-names { font-size:min(var(--size), calc(var(--room) / (var(--chars) * var(--k)))); overflow-wrap:normal; max-width:100%; }
+.invite .gate-card h1 { font-size:min(44px, calc(54vw / (var(--chars) * var(--k))), calc(240px / (var(--chars) * var(--k)))); overflow-wrap:normal; }
+.invite .couple h3 { font-size:min(54px, calc(80vw / (var(--chars) * var(--k)))); overflow-wrap:normal; }
+.preview-paper .monogram { text-transform:uppercase; }
+

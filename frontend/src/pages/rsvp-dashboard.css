@@ -1,0 +1,156 @@
+
+.rsvp-dashboard {
+  min-height: 100vh;
+  padding: 40px;
+  background: #f7f8fa;
+  color: #252525;
+}
+
+.dashboard-header,
+.rsvp-table-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.dashboard-eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #a58b63;
+}
+
+.dashboard-header h1 {
+  margin: 8px 0;
+  font-size: 32px;
+}
+
+.dashboard-header button,
+.rsvp-table-heading button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #a58b63;
+  color: white;
+  cursor: pointer;
+}
+
+.dashboard-header button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.rsvp-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+  margin: 35px 0;
+}
+
+.rsvp-stats article {
+  padding: 24px;
+  background: white;
+  border: 1px solid #eee;
+  border-radius: 12px;
+}
+
+.rsvp-stats span {
+  display: block;
+  color: #777;
+  font-size: 14px;
+}
+
+.rsvp-stats strong {
+  display: block;
+  margin-top: 12px;
+  font-size: 32px;
+}
+
+.rsvp-table-section {
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  border: 1px solid #eee;
+}
+
+.rsvp-table-heading {
+  margin-bottom: 20px;
+}
+
+.rsvp-empty {
+  padding: 50px 15px;
+  text-align: center;
+  color: #777;
+}
+
+.rsvp-table-wrapper {
+  overflow-x: auto;
+}
+
+.rsvp-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.rsvp-table th,
+.rsvp-table td {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.rsvp-table th {
+  color: #777;
+  font-weight: 600;
+}
+
+.status-present,
+.status-absent {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.status-present {
+  background: #e6f5eb;
+  color: #267344;
+}
+
+.status-absent {
+  background: #fdecec;
+  color: #b42318;
+}
+
+.delete-rsvp {
+  border: none;
+  background: transparent;
+  color: #b42318;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .rsvp-dashboard {
+    padding: 20px;
+  }
+
+  .rsvp-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .rsvp-table-section {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 420px) {
+  .rsvp-stats {
+    grid-template-columns: 1fr;
+  }
+}
