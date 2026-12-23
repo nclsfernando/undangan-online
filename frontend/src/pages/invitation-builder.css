@@ -294,10 +294,10 @@
 .invite.is-open.template-design-6 .door-left { transform:rotate(-90deg); clip-path:none; }
 .invite.is-open.template-design-6 .door-right { transform:rotate(90deg); clip-path:none; }
 
-/* 2: hati melayang naik */
-.invite.template-design-2 .petals i { top:auto; bottom:-30px; background:none; animation-name:up; }
+/* 2: hati jatuh dengan rotasi ringan */
+.invite.template-design-2 .petals i { top:-30px; bottom:auto; background:none; animation-name:heartFall; }
 .template-design-2 .petals i::after { content:'â™¥'; color:#e79a9a; font-size:18px; }
-@keyframes up { to { transform:translate(30px,-115vh); } }
+@keyframes heartFall { to { transform:translate(30px,115vh) rotate(360deg); } }
 /* 3: bunga utuh berputar */
 .invite.template-design-3 .petals i { width:24px; height:24px; border-radius:0; background:radial-gradient(circle,#e8c56a 0 3px,transparent 4px), radial-gradient(circle at 50% 22%,#d98c8c 0 5px,transparent 6px), radial-gradient(circle at 77% 41%,#d98c8c 0 5px,transparent 6px), radial-gradient(circle at 66% 73%,#d98c8c 0 5px,transparent 6px), radial-gradient(circle at 34% 73%,#d98c8c 0 5px,transparent 6px), radial-gradient(circle at 23% 41%,#d98c8c 0 5px,transparent 6px); }
 /* 4: lingkaran tipis naik pelan */
