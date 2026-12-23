@@ -9,7 +9,7 @@ export default function TemplatePreview() {
     <>
       <InvitationPage invitation={{ ...sample, templateId }} />
       <nav className="preview-bar">
-        <a href="/templates">â† Template lain</a>
+        <a href="/templates">{'\u2190'} Template lain</a>
         <a href={`/create?template=${templateId}`}>Gunakan desain ini</a>
       </nav>
     </>

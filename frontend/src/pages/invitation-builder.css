@@ -389,7 +389,7 @@
 .invite.template-design-3 .seal { border-radius:0; box-shadow:none; width:96px; height:96px; color:#5a2a2a; background:radial-gradient(circle,#fbe3a6 0 22px,transparent 23px),radial-gradient(circle at 50% 22%,#e0959a 0 22px,transparent 23px),radial-gradient(circle at 77% 41%,#e0959a 0 22px,transparent 23px),radial-gradient(circle at 66% 73%,#e0959a 0 22px,transparent 23px),radial-gradient(circle at 34% 73%,#e0959a 0 22px,transparent 23px),radial-gradient(circle at 23% 41%,#e0959a 0 22px,transparent 23px); }
 .invite.template-design-3 section a { border:2px dotted var(--gold); border-radius:18px; }
 .invite.template-design-4 .gate button, .invite.template-design-4 section a { border:0; border-bottom:2px solid var(--ink); border-radius:0; background:none; padding:8px 2px; letter-spacing:.08em; }
-.invite.template-design-4 .gate button::after { content:'â†’'; animation:nudge 1s ease-in-out infinite alternate; }
+.invite.template-design-4 .gate button::after { content:'\2192'; animation:nudge 1s ease-in-out infinite alternate; }
 @keyframes nudge { to { translate:8px 0; } }
 .invite.template-design-5 .seal { width:92px; height:92px; border-radius:0; box-shadow:none; clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%); background:linear-gradient(135deg,#f6e3a8,#a8843c); color:#0f2a22; animation:glow 1.6s infinite alternate; }
 .invite.template-design-5 section a { border-radius:0; border:4px double var(--gold); }
