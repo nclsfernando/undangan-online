@@ -2,14 +2,14 @@ import './motion.css'
 
 // [selector, jenis gerak]; aturan pertama yang cocok dipakai
 const rules = [
-  ['.navbar, .builder-header', 'down'],
-  ['.hero-content > *', 'left'],
-  ['.hero-visual', 'spin'],
-  ['.feature-card', 'flip'],
-  ['.template-item, .builder-template-card', 'zoom'],
-  ['.steps-grid > div:nth-child(odd), .builder-form', 'left'],
-  ['.steps-grid > div:nth-child(even), .builder-preview', 'right'],
-  ['.cta-section > *', 'zoom'],
+  ['.home-header, .builder-header', 'down'],
+  ['.home-hero-content > *', 'left'],
+  ['.home-hero-visual', 'spin'],
+  ['.home-feature-card', 'flip'],
+  ['.home-template-mini, .builder-template-card', 'zoom'],
+  ['.home-steps-grid > article:nth-child(odd), .builder-form', 'left'],
+  ['.home-steps-grid > article:nth-child(even), .builder-preview', 'right'],
+  ['.home-pricing-section > *, .home-audience-grid > article', 'zoom'],
   ['footer > *, main h1, main h2, main h3, main p, main article, main [class*="card"]', 'up'],
 ]
 
@@ -43,7 +43,7 @@ if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       })
     }
     // kelopak berguguran hanya di Home
-    if (document.querySelector('.hero') && !document.querySelector('.m-petals')) {
+    if (document.querySelector('.home-hero') && !document.querySelector('.m-petals')) {
       const layer = document.createElement('div')
       layer.className = 'm-petals'
       layer.setAttribute('aria-hidden', 'true')

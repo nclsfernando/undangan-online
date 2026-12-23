@@ -20,17 +20,16 @@
   @keyframes m-spin { from { opacity: 0; scale: .6; rotate: 14deg; } }
 
   /* gerak terus-menerus */
-  .hero .invitation-card { animation: m-float 5s ease-in-out infinite alternate; }
-  .hero .invitation-art { animation: m-turn 14s linear infinite; }
-  .hero h1 em { display: inline-block; animation: m-float 3s ease-in-out infinite alternate; }
+  .home-hero .home-invitation-card { animation: m-float 5s ease-in-out infinite alternate; }
+  .home-hero h1 em { display: inline-block; animation: m-float 3s ease-in-out infinite alternate; }
   @keyframes m-float { to { translate: 0 -14px; } }
   @keyframes m-turn { to { rotate: 360deg; } }
 
-  .feature-card, .template-item, .builder-template-card { transition: translate .35s, box-shadow .35s; }
-  .feature-card:hover, .template-item:hover, .builder-template-card:hover { translate: 0 -10px; box-shadow: 0 18px 40px -18px #3d302266; }
-  .primary-button, .nav-button, .builder-save { transition: scale .25s, filter .25s; }
-  .primary-button:hover, .nav-button:hover, .builder-save:hover { scale: 1.05; filter: brightness(1.12); }
-  .primary-button { animation: m-glow 2.4s ease-in-out infinite; }
+  .home-feature-card, .home-template-mini, .builder-template-card { transition: translate .35s, box-shadow .35s; }
+  .home-feature-card:hover, .home-template-mini:hover, .builder-template-card:hover { translate: 0 -10px; box-shadow: 0 18px 40px -18px #3d302266; }
+  .home-button, .primary-button, .nav-button, .builder-save { transition: scale .25s, filter .25s; }
+  .home-button:hover, .primary-button:hover, .nav-button:hover, .builder-save:hover { scale: 1.05; filter: brightness(1.12); }
+  .home-button, .primary-button { animation: m-glow 2.4s ease-in-out infinite; }
   @keyframes m-glow { 50% { box-shadow: 0 0 0 10px #a8895622; } }
 
   .m-petals { position: fixed; inset: 0; z-index: 50; overflow: hidden; pointer-events: none; }
