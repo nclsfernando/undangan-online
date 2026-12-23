@@ -377,6 +377,12 @@
 .invite.template-design-6 .gate-card { border-radius:130px 0; border-style:dashed; outline:0; }
 
 /* Tombol: 1 segel lilin, 2 pil, 3 bunga, 4 garis bawah, 5 wajik, 6 daun */
+.invite .gate button,
+.invite .gate button::after,
+.invite .seal {
+  animation: none !important;
+}
+
 .invite.template-design-2 .seal, .invite.template-design-4 .seal { display:none; }
 .invite.template-design-2 .gate button, .invite.template-design-2 section a { background:var(--gold); color:#3a0f19; padding:14px 34px; border:0; border-radius:99px; }
 .invite.template-design-2 .gate button { animation:beat 2.4s infinite; }
