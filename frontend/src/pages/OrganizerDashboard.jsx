@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import './organizer-dashboard.css'
 
 function getInvitations() {
   try {
@@ -110,6 +111,7 @@ export default function OrganizerDashboard() {
                     <span>WEDDING INVITATION</span>
                     <button
                       type="button"
+                      aria-label={`Hapus undangan ${invitation.groom || 'Nama Pria'} dan ${invitation.bride || 'Nama Wanita'}`}
                       onClick={() => deleteInvitation(invitation.id)}
                     >
                       Hapus
@@ -131,18 +133,16 @@ export default function OrganizerDashboard() {
                   </div>
 
                   <div className="invitation-card-actions">
-  <a href={`/create/${invitation.id}`}>
-    Edit
-  </a>
-
-  <a href={`/preview/${invitation.id}`}>
-    Preview
-  </a>
-
-  <a href={`/dashboard/rsvp/${invitation.id}`}>
-    Kelola RSVP
-  </a>
-</div>
+                    <a href={`/create/${invitation.id}`}>
+                      Edit
+                    </a>
+                    <a href={`/preview/${invitation.id}`}>
+                      Preview
+                    </a>
+                    <a href={`/dashboard/rsvp/${invitation.id}`}>
+                      Kelola RSVP
+                    </a>
+                  </div>
                 </article>
               ))}
             </div>
