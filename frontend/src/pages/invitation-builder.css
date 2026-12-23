@@ -26,8 +26,8 @@
 .builder-template-card.active { outline: 1px solid #ad8b58; border-color: #ad8b58; box-shadow: 0 8px 24px #7d60301c; }
 .builder-template-symbol { font: 28px Georgia,serif; color: #ad8b58; line-height: 1; }
 .builder-template-category { color: #9a9186; font-size: 8px; letter-spacing: 1.7px; text-transform: uppercase; }
-.builder-template-card strong { font: 600 12px 'Playfair Display',serif; }
-.builder-template-card small { color: #9b7847; font-size: 9px; }
+.builder-template-card > strong { font: 600 12px 'Playfair Display',serif; }
+.builder-template-card > small { color: #9b7847; font-size: 9px; }
 .template-choice-2 .builder-template-symbol { color: #b77e88; }
 .template-choice-3 .builder-template-symbol { color: #a77d7c; }
 .template-choice-4 .builder-template-symbol { color: #666; }
@@ -450,3 +450,12 @@
 .invite .couple h3 { font-size:min(54px, calc(80vw / (var(--chars) * var(--k)))); overflow-wrap:normal; }
 .preview-paper .monogram { text-transform:uppercase; }
 
+
+/* isi undangan tidak bergantung pada gaya halaman di sekitarnya */
+.preview-paper .invitation-artwork { font-size:3.7cqw; line-height:1.5; }
+
+/* cahaya hanya di atas dan bawah, tanpa pita di tengah; Minimal polos */
+.preview-paper, .invite, .door, .gate-card { background-image:radial-gradient(ellipse 90% 22% at 50% 0, color-mix(in srgb,var(--gold) 22%,transparent), transparent), radial-gradient(ellipse 90% 22% at 50% 100%, color-mix(in srgb,var(--gold) 18%,transparent), transparent), repeating-radial-gradient(circle at 50% 50%, #8a6a3a09 0 1px, transparent 1px 4px); }
+.preview-paper.template-design-4, .invite.template-design-4, .invite.template-design-4 .gate-card { background-image:none; }
+
+@media (prefers-reduced-motion:reduce) { .invite .preview-paper .preview-names { animation:none !important; } }

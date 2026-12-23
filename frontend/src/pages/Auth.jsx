@@ -5,13 +5,14 @@ import { isSupabaseConfigured } from '../lib/supabase'
 import './auth.css'
 
 export default function Auth() {
-  const { user, signIn, signUp } = useAuth()
+  const { user, signIn, signUp, resend } = useAuth()
   const location = useLocation()
   const [mode, setMode] = useState('login')
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [message, setMessage] = useState('')
   const [busy, setBusy] = useState(false)
+  const [unconfirmed, setUnconfirmed] = useState(false)
   const redirect = new URLSearchParams(location.search).get('redirect') || '/dashboard'
 
   if (user) return <Navigate to={redirect} replace />
@@ -20,16 +21,27 @@ export default function Auth() {
     event.preventDefault()
     setBusy(true)
     setMessage('')
+    setUnconfirmed(false)
 
     try {
       const action = mode === 'login' ? signIn : signUp
-      const { error } = await action(email.trim(), password)
+      const { data, error } = await action(email.trim(), password)
       if (error) throw error
+      if (mode === 'register' && data?.user?.identities?.length === 0) {
+        throw new Error('Email ini sudah terdaftar. Silakan masuk.')
+      }
       setMessage(mode === 'login'
         ? 'Login berhasil.'
         : 'Akun dibuat. Cek email untuk konfirmasi bila diperlukan.')
     } catch (error) {
-      setMessage(error.message || 'Autentikasi gagal.')
+      if (/email not confirmed/i.test(error.message)) {
+        setUnconfirmed(true)
+        setMessage('Email belum dikonfirmasi. Klik link di email Anda, atau kirim ulang.')
+      } else if (/invalid login credentials/i.test(error.message)) {
+        setMessage('Email atau password salah, atau akun belum terdaftar.')
+      } else {
+        setMessage(error.message || 'Autentikasi gagal.')
+      }
     } finally {
       setBusy(false)
     }
@@ -75,6 +87,18 @@ export default function Auth() {
         </form>
 
         {message && <p className="auth-message" role="status">{message}</p>}
+        {unconfirmed && (
+          <button
+            type="button"
+            className="auth-switch"
+            onClick={async () => {
+              const { error } = await resend(email.trim())
+              setMessage(error ? error.message : 'Email konfirmasi dikirim ulang.')
+            }}
+          >
+            Kirim ulang email konfirmasi
+          </button>
+        )}
 
         <button
           type="button"
