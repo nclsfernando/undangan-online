@@ -7,7 +7,7 @@ export default function ProtectedRoute({ children }) {
 
   if (loading) return <p className="route-loading">Memuat akun...</p>
   if (!user) {
-    return <Navigate to={`/auth?redirect=${encodeURIComponent(location.pathname)}`} replace />
+    return <Navigate to={`/auth?redirect=${encodeURIComponent(location.pathname + location.search)}`} replace />
   }
 
   return children
