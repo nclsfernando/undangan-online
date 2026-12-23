@@ -5,7 +5,6 @@ import Home from './pages/Home.jsx'
 import Templates from './pages/Templates.jsx'
 import TemplatePreview from './pages/TemplatePreview.jsx'
 import InvitationBuilder from './pages/InvitationBuilder.jsx'
-import InvitationPreview from './pages/InvitationPreview.jsx'
 import InvitationPage from './pages/InvitationPage.jsx'
 import OrganizerDashboard from './pages/OrganizerDashboard.jsx'
 import RSVPDashboard from './pages/RSVPDashboard.jsx'
@@ -67,7 +66,7 @@ function AppRoutes() {
       <Route path="/create" element={<ProtectedRoute><InvitationBuilder /></ProtectedRoute>} />
       <Route path="/create/:id" element={<ProtectedRoute><InvitationBuilder /></ProtectedRoute>} />
 
-      <Route path="/preview/:id" element={<InvitationPreview />} />
+      <Route path="/preview/:id" element={<InvitationPage />} />
       <Route path="/invitation/:id" element={<InvitationPage />} />
 
       <Route path="/dashboard" element={<ProtectedRoute><OrganizerDashboard /></ProtectedRoute>} />

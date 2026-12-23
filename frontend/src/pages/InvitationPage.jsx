@@ -5,6 +5,13 @@ import Rsvp from './Rsvp'
 import { getInvitation } from '../lib/data'
 import './invitation-builder.css'
 
+const isUrl = value => /^https?:\/\//i.test(String(value || '').trim())
+const mapsUrl = (place, where) => `https://www.google.com/maps/search/?${new URLSearchParams({ api: 1, query: `${place || ''} ${where || ''}` })}`
+const formatDay = value => {
+  const day = new Date(`${value}T00:00:00`)
+  return Number.isNaN(day.getTime()) ? value : day.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+}
+
 function Countdown({ target }) {
   const [now, setNow] = useState(Date.now)
   useEffect(() => {
@@ -50,7 +57,7 @@ export default function InvitationPage({ invitation: providedInvitation }) {
   useEffect(() => {
     if (!open) return
     window.scrollTo(0, 0)
-    const observer = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && e.target.classList.add('seen')), { threshold: 0.15 })
+    const observer = new IntersectionObserver(entries => entries.forEach(e => e.isIntersecting && e.target.classList.add('seen')), { threshold: 0.01 })
     document.querySelectorAll('.invite section').forEach(el => observer.observe(el))
     return () => observer.disconnect()
   }, [open])
@@ -68,7 +75,12 @@ export default function InvitationPage({ invitation: providedInvitation }) {
   const calendar = target && `https://calendar.google.com/calendar/render?${new URLSearchParams({
     action: 'TEMPLATE', text: `Pernikahan ${groom} & ${bride}`, dates: `${stamp(target)}/${stamp(target + 7200000)}`, location: `${venue}, ${address}`,
   })}`
-  const maps = `https://www.google.com/maps/search/?${new URLSearchParams({ api: 1, query: `${venue} ${address}` })}`
+  const filled = [
+    ['Akad', invitation.akadDate, invitation.akadTime, invitation.akadVenue, invitation.akadAddress],
+    ['Resepsi', invitation.receptionDate, invitation.receptionTime, invitation.receptionVenue, invitation.receptionAddress],
+  ].filter(event => event.slice(1).some(Boolean))
+  const events = filled.length ? filled : [['Akad & Resepsi', date, time, venue, address]]
+  const photos = [...new Set(String(invitation.gallery || '').split('\n').map(line => line.trim()).filter(isUrl))]
 
   return (
     <main style={{ '--chars': Math.max(6, ...`${groom} ${bride}`.split(/\s+/).map(word => word.length)) }} className={`invite template-design-${templateId} ${open ? 'is-open' : ''}`}>
@@ -77,7 +89,7 @@ export default function InvitationPage({ invitation: providedInvitation }) {
           <i key={i} style={{ left: `${(i * 37) % 100}%`, animationDelay: `-${(i * 1.7) % 12}s`, animationDuration: `${9 + (i % 5) * 2}s`, scale: `${0.6 + (i % 4) * 0.2}` }} />
         ))}
       </div>
-      <div className="gate" inert={open ? '' : undefined}>
+      <div className="gate" inert={open}>
         <div className="door door-left" /><div className="door door-right" />
         <InvitationOrnaments templateId={templateId} />
         <div className="gate-card">
@@ -91,17 +103,43 @@ export default function InvitationPage({ invitation: providedInvitation }) {
         <>
           <InvitationPaper form={invitation} templateId={templateId} />
           <section className="couple">
-            <p>Dengan hormat kami mengundang Anda pada pernikahan</p>
-            <h3>{groom}</h3><span>&amp;</span><h3>{bride}</h3>
+            <p>Assalamualaikum Wr. Wb.</p>
+            <p>Dengan penuh kebahagiaan, kami mengundang Anda pada pernikahan</p>
+            {isUrl(invitation.heroPhoto) && <img className="photo" src={invitation.heroPhoto.trim()} alt={`${groom} dan ${bride}`} />}
+            <h3>{groom}</h3>
+            {invitation.groomParents && <p className="parents">{invitation.groomParents}</p>}
+            <span>&amp;</span>
+            <h3>{bride}</h3>
+            {invitation.brideParents && <p className="parents">{invitation.brideParents}</p>}
           </section>
+          {(invitation.storyTitle || invitation.storyDescription) && (
+            <section>
+              <h2>{invitation.storyTitle || 'Kisah Kami'}</h2>
+              <p className="parents">{invitation.storyDescription}</p>
+            </section>
+          )}
           {target ? <section><h2>Menuju hari bahagia</h2><Countdown target={target} /></section> : null}
-          <section>
-            <h2>{venue}</h2>
-            <p>{address}</p>
-            <a href={maps} target="_blank" rel="noreferrer">Buka peta</a>
-            {calendar && <a href={calendar} target="_blank" rel="noreferrer">Simpan ke kalender</a>}
-          </section>
+          {events.map(([title, day, clock, place, where]) => (
+            <section key={title}>
+              <h2>{title}</h2>
+              {day && <p>{formatDay(day)}{clock ? ` · ${clock} WIB` : ''}</p>}
+              <p><strong>{place}</strong></p>
+              <p>{where}</p>
+              {(place || where) && <a href={mapsUrl(place, where)} target="_blank" rel="noreferrer">Buka peta</a>}
+            </section>
+          ))}
+          {photos.length > 0 && (
+            <section>
+              <h2>Galeri</h2>
+              <div className="photos">{photos.map(url => <img key={url} className="photo" src={url} alt="Foto mempelai" loading="lazy" />)}</div>
+            </section>
+          )}
+          {calendar && <section><a href={calendar} target="_blank" rel="noreferrer">Simpan ke kalender</a></section>}
           <Rsvp invitation={invitation} guest={new URLSearchParams(window.location.search).get('to') || ''} />
+          <section>
+            <p>Merupakan kebahagiaan bagi kami atas kehadiran Anda.</p>
+            <h2>{groom} &amp; {bride}</h2>
+          </section>
         </>
       )}
     </main>

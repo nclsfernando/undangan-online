@@ -459,3 +459,7 @@
 .preview-paper.template-design-4, .invite.template-design-4, .invite.template-design-4 .gate-card { background-image:none; }
 
 @media (prefers-reduced-motion:reduce) { .invite .preview-paper .preview-names { animation:none !important; } }
+
+.invite .photo { display:block; width:100%; margin:12px auto; border:1px solid var(--gold); border-radius:12px; }
+.invite .photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; }
+.invite .parents { white-space:pre-line; }

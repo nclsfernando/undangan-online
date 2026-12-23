@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import InvitationPaper from './InvitationPaper'
 import { getInvitation, saveInvitation as saveInvitationToCloud } from '../lib/data'
 import './invitation-builder.css'
@@ -57,6 +57,8 @@ export default function InvitationBuilder() {
   const [loading, setLoading] = useState(Boolean(getInvitationId()))
 
   const invitationId = getInvitationId()
+  // simpan berikutnya memperbarui undangan yang sama, bukan membuat duplikat
+  const savedId = useRef(invitationId)
 
   useEffect(() => {
     if (!invitationId) {
@@ -92,9 +94,10 @@ export default function InvitationBuilder() {
     try {
       const saved = await saveInvitationToCloud({
         ...form,
-        id: invitationId,
+        id: savedId.current,
         templateId,
       })
+      savedId.current = saved.id
       setMessage('Undangan berhasil disimpan!')
       return saved.id
     } catch (error) {
