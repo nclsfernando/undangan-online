@@ -1,5 +1,5 @@
 ﻿import InvitationPage from './InvitationPage'
-import { templates, sample } from './Templates'
+import { templates, sample } from './template-data'
 import './gallery.css'
 
 export default function TemplatePreview() {

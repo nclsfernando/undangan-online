@@ -1,64 +1,5 @@
-﻿import { useState } from 'react'
-
-function normalizeResponse(item) {
-  const oldStatus = String(item.attendance || item.status || '').toLowerCase()
-
-  return {
-    id: item.id || `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`,
-    name: String(item.name || '').trim(),
-    attendance:
-      oldStatus === 'hadir' || oldStatus === 'present'
-        ? 'Hadir'
-        : 'Tidak Hadir',
-    guests:
-      oldStatus === 'hadir' || oldStatus === 'present'
-        ? Number(item.guests || 1)
-        : 0,
-    message: item.message || '',
-    submittedAt: item.submittedAt || item.createdAt || new Date().toISOString(),
-  }
-}
-
-function readResponses(invitationId) {
-  const storageKey = `rsvp-${invitationId}`
-
-  try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || '[]')
-    const legacy = JSON.parse(localStorage.getItem('rsvps') || '[]')
-
-    const current = Array.isArray(saved)
-      ? saved.filter(item => item && item.name).map(normalizeResponse)
-      : []
-
-    const oldResponses = Array.isArray(legacy)
-      ? legacy.filter(item => item && item.invitationId === invitationId && item.name)
-      : []
-
-    const merged = [...current]
-    const existingNames = new Set(
-      current.map(item => item.name.toLowerCase())
-    )
-
-    oldResponses.forEach(item => {
-      const normalized = normalizeResponse(item)
-      const nameKey = normalized.name.toLowerCase()
-
-      if (!existingNames.has(nameKey)) {
-        merged.push(normalized)
-        existingNames.add(nameKey)
-      }
-    })
-
-    if (oldResponses.length > 0) {
-      localStorage.setItem(storageKey, JSON.stringify(merged))
-    }
-
-    return merged
-  } catch (error) {
-    console.error('Gagal membaca data RSVP:', error)
-    return []
-  }
-}
+﻿import { useEffect, useState } from 'react'
+import { listRsvps, submitRsvp } from '../lib/data'
 
 export default function Rsvp({ invitation, guest }) {
   const { id, bank, accountNumber, accountName } = invitation
@@ -67,13 +8,28 @@ export default function Rsvp({ invitation, guest }) {
   const [status, setStatus] = useState('')
   const [guests, setGuests] = useState('1')
   const [message, setMessage] = useState('')
-  const [list, setList] = useState(() => readResponses(id))
+  const [list, setList] = useState([])
   const [notice, setNotice] = useState('')
   const [copied, setCopied] = useState('')
 
   const wishes = list.filter(item => item.message)
 
-  function submit(event) {
+  useEffect(() => {
+    let active = true
+    listRsvps(id)
+      .then(data => {
+        if (active) setList(data)
+      })
+      .catch(() => {
+        if (active) setList([])
+      })
+
+    return () => {
+      active = false
+    }
+  }, [id])
+
+  async function submit(event) {
     event.preventDefault()
 
     if (!name.trim()) {
@@ -87,16 +43,16 @@ export default function Rsvp({ invitation, guest }) {
     }
 
     try {
-      const existing = list.find(
-        item => item.name.toLowerCase() === name.trim().toLowerCase()
-      )
+      const responseId = await submitRsvp(id, {
+        name: name.trim(),
+        attendance: status === 'hadir' ? 'Hadir' : 'Tidak Hadir',
+        guests: status === 'hadir' ? Number(guests) : 0,
+        message: status === 'tidak' ? message.trim() : '',
+        submittedAt: new Date().toISOString(),
+      })
 
       const entry = {
-        id: existing?.id || (
-          typeof crypto !== 'undefined' && crypto.randomUUID
-            ? crypto.randomUUID()
-            : `${Date.now()}-${Math.random().toString(36).slice(2, 9)}`
-        ),
+        id: responseId,
         name: name.trim(),
         attendance: status === 'hadir' ? 'Hadir' : 'Tidak Hadir',
         guests: status === 'hadir' ? Number(guests) : 0,
@@ -110,8 +66,6 @@ export default function Rsvp({ invitation, guest }) {
         ),
         entry,
       ]
-
-      localStorage.setItem(`rsvp-${id}`, JSON.stringify(next))
 
       setList(next)
       setNotice(

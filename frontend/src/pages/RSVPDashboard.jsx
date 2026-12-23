@@ -1,26 +1,44 @@
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { deleteRsvp, listRsvps } from '../lib/data'
 import './rsvp-dashboard.css'
 
 export default function RSVPDashboard() {
   const segments = window.location.pathname.split('/').filter(Boolean)
   const invitationId = segments[segments.length - 1] || 'default'
-  const storageKey = `rsvp-${invitationId}`
-
   const [responses, setResponses] = useState([])
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
-  function loadResponses() {
+  const loadResponses = useCallback(async () => {
+    setLoading(true)
+    setError('')
     try {
-      const saved = JSON.parse(localStorage.getItem(storageKey) || '[]')
-      setResponses(Array.isArray(saved) ? saved : [])
-    } catch {
-      setResponses([])
+      setResponses(await listRsvps(invitationId))
+    } catch (reason) {
+      setError(reason.message || 'Gagal memuat RSVP.')
+    } finally {
+      setLoading(false)
     }
-  }
+  }, [invitationId])
 
   useEffect(() => {
-    loadResponses()
-  }, [storageKey])
+    let active = true
+    listRsvps(invitationId)
+      .then(data => {
+        if (active) setResponses(data)
+      })
+      .catch(reason => {
+        if (active) setError(reason.message || 'Gagal memuat RSVP.')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [invitationId])
 
   const totalResponses = responses.length
 
@@ -37,15 +55,17 @@ export default function RSVPDashboard() {
     0
   )
 
-  function deleteResponse(id) {
+  async function deleteResponse(id) {
     const confirmed = window.confirm('Hapus konfirmasi ini?')
 
     if (!confirmed) return
 
-    const updated = responses.filter(item => item.id !== id)
-
-    localStorage.setItem(storageKey, JSON.stringify(updated))
-    setResponses(updated)
+    try {
+      await deleteRsvp(id)
+      setResponses(previous => previous.filter(item => item.id !== id))
+    } catch (reason) {
+      setError(reason.message || 'Gagal menghapus konfirmasi.')
+    }
   }
 
   function exportCSV() {
@@ -109,7 +129,10 @@ export default function RSVPDashboard() {
         </button>
       </header>
 
-      <section className="rsvp-stats">
+      {error && <p className="rsvp-error" role="alert">{error}</p>}
+      {loading && <p className="rsvp-loading">Memuat konfirmasi...</p>}
+
+      {!loading && <section className="rsvp-stats">
 
         <article>
           <span>Total Konfirmasi</span>
@@ -131,7 +154,7 @@ export default function RSVPDashboard() {
           <strong>{notAttending.length}</strong>
         </article>
 
-      </section>
+      </section>}
 
       <section className="rsvp-table-section">
 
@@ -143,7 +166,7 @@ export default function RSVPDashboard() {
           </button>
         </div>
 
-        {responses.length === 0 ? (
+        {!loading && responses.length === 0 ? (
 
           <div className="rsvp-empty">
             <h3>Belum ada konfirmasi</h3>

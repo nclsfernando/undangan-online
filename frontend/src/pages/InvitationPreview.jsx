@@ -1,5 +1,6 @@
 ﻿
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { getInvitation, submitRsvp } from '../lib/data'
 import './invitation-preview.css'
 
 const defaultData = {
@@ -17,24 +18,6 @@ const defaultData = {
 function getInvitationId() {
   const segments = window.location.pathname.split('/').filter(Boolean)
   return segments.length > 1 ? segments[segments.length - 1] : null
-}
-
-function getInvitationData(invitationId) {
-  try {
-    const invitations = JSON.parse(
-      localStorage.getItem('invitations') || '[]'
-    )
-
-    const invitation = invitations.find(
-      item => item.id === invitationId
-    )
-
-    return invitation
-      ? { ...defaultData, ...invitation }
-      : null
-  } catch {
-    return null
-  }
 }
 
 function formatDate(date) {
@@ -58,7 +41,7 @@ function RSVPForm({ invitationId }) {
   const [message, setMessage] = useState('')
   const [status, setStatus] = useState('')
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
     setStatus('')
 
@@ -78,33 +61,12 @@ function RSVPForm({ invitationId }) {
     }
 
     try {
-      const storageKey = `rsvp-${invitationId}`
-
-      const savedResponses = JSON.parse(
-        localStorage.getItem(storageKey) || '[]'
-      )
-
-      const newResponse = {
-        id: crypto.randomUUID
-          ? crypto.randomUUID()
-          : `${Date.now()}-${Math.random()}`,
+      await submitRsvp(invitationId, {
         name: name.trim(),
         attendance,
         guests: attendance === 'Hadir' ? Number(guests) : 0,
         message: message.trim(),
-        submittedAt: new Date().toISOString(),
-      }
-
-      const updatedResponses = [
-        ...(Array.isArray(savedResponses) ? savedResponses : []),
-        newResponse,
-      ]
-
-      localStorage.setItem(
-        storageKey,
-        JSON.stringify(updatedResponses)
-      )
-
+      })
       setStatus('Konfirmasi kehadiran berhasil disimpan!')
       setName('')
       setAttendance('Hadir')
@@ -181,7 +143,30 @@ function RSVPForm({ invitationId }) {
 
 export default function InvitationPreview() {
   const invitationId = getInvitationId()
-  const invitation = getInvitationData(invitationId)
+  const [invitation, setInvitation] = useState(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    let active = true
+    getInvitation(invitationId)
+      .then(data => {
+        if (active) setInvitation(data ? { ...defaultData, ...data } : null)
+      })
+      .catch(() => {
+        if (active) setInvitation(null)
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [invitationId])
+
+  if (loading) {
+    return <main className="invitation-preview"><p>Memuat undangan...</p></main>
+  }
 
   if (!invitation) {
     return (

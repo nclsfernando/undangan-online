@@ -1,44 +1,69 @@
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { useAuth } from '../lib/auth-context'
+import {
+  deleteInvitation as deleteInvitationFromCloud,
+  listInvitations,
+  listRsvps,
+} from '../lib/data'
 import './organizer-dashboard.css'
 
-function getInvitations() {
-  try {
-    const saved = JSON.parse(localStorage.getItem('invitations') || '[]')
-    return Array.isArray(saved) ? saved : []
-  } catch {
-    return []
-  }
-}
-
 export default function OrganizerDashboard() {
-  const [invitations, setInvitations] = useState(getInvitations)
+  const { user, signOut } = useAuth()
+  const [invitations, setInvitations] = useState([])
+  const [counts, setCounts] = useState({})
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
 
-  function deleteInvitation(id) {
+  useEffect(() => {
+    let active = true
+
+    listInvitations()
+      .then(async data => {
+        const entries = await Promise.all(
+          data.map(async invitation => {
+            const responses = await listRsvps(invitation.id)
+            return [invitation.id, responses.length]
+          })
+        )
+        if (!active) return
+        setInvitations(data)
+        setCounts(Object.fromEntries(entries))
+      })
+      .catch(reason => {
+        if (active) setError(reason.message || 'Gagal memuat undangan.')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [])
+
+  async function deleteInvitation(id) {
     const confirmed = window.confirm(
       'Yakin ingin menghapus undangan ini?'
     )
 
     if (!confirmed) return
 
-    const updated = invitations.filter(item => item.id !== id)
-
-    localStorage.setItem('invitations', JSON.stringify(updated))
-    localStorage.removeItem(`rsvp-${id}`)
-
-    setInvitations(updated)
+    try {
+      await deleteInvitationFromCloud(id)
+      setInvitations(previous => previous.filter(item => item.id !== id))
+      setCounts(previous => {
+        const next = { ...previous }
+        delete next[id]
+        return next
+      })
+    } catch (reason) {
+      setError(reason.message || 'Gagal menghapus undangan.')
+    }
   }
 
   function getRsvpCount(id) {
-    try {
-      const responses = JSON.parse(
-        localStorage.getItem(`rsvp-${id}`) || '[]'
-      )
-
-      return Array.isArray(responses) ? responses.length : 0
-    } catch {
-      return 0
-    }
+    return counts[id] || 0
   }
 
   return (
@@ -51,6 +76,8 @@ export default function OrganizerDashboard() {
         <nav>
           <a href="/">Beranda</a>
           <a href="/templates">Template</a>
+          <span>{user?.email}</span>
+          <button type="button" onClick={signOut}>Keluar</button>
         </nav>
       </header>
 
@@ -67,7 +94,10 @@ export default function OrganizerDashboard() {
           </a>
         </div>
 
-        <div className="dashboard-stats">
+        {error && <p className="dashboard-error" role="alert">{error}</p>}
+        {loading && <p className="dashboard-loading">Memuat undangan...</p>}
+
+        {!loading && <div className="dashboard-stats">
           <article>
             <span>Total Undangan</span>
             <strong>{invitations.length}</strong>
@@ -82,7 +112,7 @@ export default function OrganizerDashboard() {
               )}
             </strong>
           </article>
-        </div>
+        </div>}
 
         <section className="invitation-list">
           <div className="list-heading">
@@ -90,7 +120,7 @@ export default function OrganizerDashboard() {
             <span>{invitations.length} undangan</span>
           </div>
 
-          {invitations.length === 0 ? (
+          {!loading && invitations.length === 0 ? (
             <div className="dashboard-empty">
               <h3>Belum ada undangan</h3>
               <p>

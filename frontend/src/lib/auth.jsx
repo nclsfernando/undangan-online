@@ -1,0 +1,45 @@
+import { useEffect, useMemo, useState } from 'react'
+import { supabase } from './supabase'
+import { AuthContext } from './auth-context'
+
+export function AuthProvider({ children }) {
+  const [session, setSession] = useState(null)
+  const [loading, setLoading] = useState(Boolean(supabase))
+
+  useEffect(() => {
+    if (!supabase) return undefined
+
+    let active = true
+
+    supabase.auth.getSession()
+      .then(({ data }) => {
+        if (active) {
+          setSession(data.session)
+          setLoading(false)
+        }
+      })
+      .catch(() => {
+        if (active) setLoading(false)
+      })
+
+    const { data } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      if (active) setSession(nextSession)
+    })
+
+    return () => {
+      active = false
+      data.subscription.unsubscribe()
+    }
+  }, [])
+
+  const value = useMemo(() => ({
+    session,
+    user: session?.user || null,
+    loading,
+    signIn: (email, password) => supabase.auth.signInWithPassword({ email, password }),
+    signUp: (email, password) => supabase.auth.signUp({ email, password }),
+    signOut: () => supabase.auth.signOut(),
+  }), [session, loading])
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
+}

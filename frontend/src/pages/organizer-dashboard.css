@@ -62,10 +62,44 @@
   color: var(--dashboard-gold);
 }
 
+.dashboard-header nav span {
+  max-width: 180px;
+  overflow: hidden;
+  color: var(--dashboard-muted);
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dashboard-header nav button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--dashboard-line);
+  background: #fff;
+  color: var(--dashboard-muted);
+  font: inherit;
+  font-size: 10px;
+  cursor: pointer;
+}
+
 .dashboard-content {
   width: min(1180px, calc(100% - 48px));
   margin: 0 auto;
   padding: 72px 0 96px;
+}
+
+.dashboard-error,
+.dashboard-loading {
+  margin: 0 0 20px;
+  font-size: 12px;
+}
+
+.dashboard-error {
+  color: #9b4d45;
+}
+
+.dashboard-loading {
+  color: var(--dashboard-muted);
 }
 
 .dashboard-heading {

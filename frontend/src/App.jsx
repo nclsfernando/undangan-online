@@ -1,4 +1,5 @@
-﻿import { BrowserRouter, Routes, Route } from 'react-router-dom'
+﻿import { useEffect } from 'react'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
 
 import Home from './pages/Home.jsx'
 import Templates from './pages/Templates.jsx'
@@ -8,6 +9,8 @@ import InvitationPreview from './pages/InvitationPreview.jsx'
 import InvitationPage from './pages/InvitationPage.jsx'
 import OrganizerDashboard from './pages/OrganizerDashboard.jsx'
 import RSVPDashboard from './pages/RSVPDashboard.jsx'
+import Auth from './pages/Auth.jsx'
+import ProtectedRoute from './components/ProtectedRoute.jsx'
 
 function NotFound() {
   return (
@@ -29,22 +32,48 @@ function NotFound() {
 export default function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/templates" element={<Templates />} />
-        <Route path="/preview-template/:id" element={<TemplatePreview />} />
-
-        <Route path="/create" element={<InvitationBuilder />} />
-        <Route path="/create/:id" element={<InvitationBuilder />} />
-
-        <Route path="/preview/:id" element={<InvitationPreview />} />
-        <Route path="/invitation/:id" element={<InvitationPage />} />
-
-        <Route path="/dashboard" element={<OrganizerDashboard />} />
-        <Route path="/dashboard/rsvp/:id" element={<RSVPDashboard />} />
-
-        <Route path="*" element={<NotFound />} />
-      </Routes>
+      <AppRoutes />
     </BrowserRouter>
+  )
+}
+
+function AppRoutes() {
+  const location = useLocation()
+
+  useEffect(() => {
+    const path = location.pathname
+    let title = 'Undangan Online'
+
+    if (path === '/') title = 'Undangan Online'
+    else if (path === '/templates') title = 'Pilih Template | Undangan Online'
+    else if (path.startsWith('/preview-template')) title = 'Preview Template | Undangan Online'
+    else if (path.startsWith('/create')) title = 'Buat Undangan | Undangan Online'
+    else if (path.startsWith('/preview')) title = 'Preview Undangan | Undangan Online'
+    else if (path.startsWith('/invitation')) title = 'Undangan Pernikahan | Undangan Online'
+    else if (path.startsWith('/dashboard/rsvp')) title = 'RSVP Dashboard | Undangan Online'
+    else if (path === '/dashboard') title = 'Dashboard | Undangan Online'
+    else if (path === '/auth') title = 'Masuk Organizer | Undangan Online'
+
+    document.title = title
+  }, [location.pathname])
+
+  return (
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/templates" element={<Templates />} />
+      <Route path="/preview-template/:id" element={<TemplatePreview />} />
+      <Route path="/auth" element={<Auth />} />
+
+      <Route path="/create" element={<ProtectedRoute><InvitationBuilder /></ProtectedRoute>} />
+      <Route path="/create/:id" element={<ProtectedRoute><InvitationBuilder /></ProtectedRoute>} />
+
+      <Route path="/preview/:id" element={<InvitationPreview />} />
+      <Route path="/invitation/:id" element={<InvitationPage />} />
+
+      <Route path="/dashboard" element={<ProtectedRoute><OrganizerDashboard /></ProtectedRoute>} />
+      <Route path="/dashboard/rsvp/:id" element={<ProtectedRoute><RSVPDashboard /></ProtectedRoute>} />
+
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   )
 }

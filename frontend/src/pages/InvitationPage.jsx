@@ -1,16 +1,9 @@
 import { useEffect, useState } from 'react'
-import InvitationPaper, { ornaments } from './InvitationPaper'
+import InvitationPaper from './InvitationPaper'
+import InvitationOrnaments from './InvitationOrnaments'
 import Rsvp from './Rsvp'
+import { getInvitation } from '../lib/data'
 import './invitation-builder.css'
-
-function loadInvitation() {
-  const id = window.location.pathname.split('/').filter(Boolean)[1]
-  try {
-    return JSON.parse(localStorage.getItem('invitations') || '[]').find(item => item.id === id)
-  } catch {
-    return undefined
-  }
-}
 
 function Countdown({ target }) {
   const [now, setNow] = useState(Date.now)
@@ -27,8 +20,33 @@ function Countdown({ target }) {
   )
 }
 
-export default function InvitationPage({ invitation = loadInvitation() }) {
+export default function InvitationPage({ invitation: providedInvitation }) {
   const [open, setOpen] = useState(false)
+  const [invitation, setInvitation] = useState(providedInvitation || null)
+  const [loading, setLoading] = useState(!providedInvitation)
+
+  useEffect(() => {
+    if (providedInvitation) return undefined
+
+    const id = window.location.pathname.split('/').filter(Boolean)[1]
+    let active = true
+
+    getInvitation(id)
+      .then(data => {
+        if (active) setInvitation(data)
+      })
+      .catch(() => {
+        if (active) setInvitation(null)
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [providedInvitation])
+
   useEffect(() => {
     if (!open) return
     window.scrollTo(0, 0)
@@ -36,6 +54,7 @@ export default function InvitationPage({ invitation = loadInvitation() }) {
     document.querySelectorAll('.invite section').forEach(el => observer.observe(el))
     return () => observer.disconnect()
   }, [open])
+  if (loading) return <p className="invite-missing">Memuat undangan...</p>
   if (!invitation) return <p className="invite-missing">Undangan tidak ditemukan. <a href="/dashboard">Buka dashboard</a></p>
 
   const { groom, bride, date, time, venue, address, templateId = '1' } = invitation
@@ -60,7 +79,7 @@ export default function InvitationPage({ invitation = loadInvitation() }) {
       </div>
       <div className="gate" inert={open ? '' : undefined}>
         <div className="door door-left" /><div className="door door-right" />
-        {ornaments[templateId]}
+        <InvitationOrnaments templateId={templateId} />
         <div className="gate-card">
           <p>Undangan Pernikahan</p>
           <h1>{groom}<br />&amp;<br />{bride}</h1>

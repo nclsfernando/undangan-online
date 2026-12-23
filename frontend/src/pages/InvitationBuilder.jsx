@@ -1,5 +1,6 @@
-﻿import { useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import InvitationPaper from './InvitationPaper'
+import { getInvitation, saveInvitation as saveInvitationToCloud } from '../lib/data'
 import './invitation-builder.css'
 
 const defaultData = {
@@ -44,48 +45,42 @@ function getInvitationId() {
   return segments.length > 1 ? segments[1] : null
 }
 
-function getInvitations() {
-  try {
-    const saved = JSON.parse(localStorage.getItem('invitations') || '[]')
-    return Array.isArray(saved) ? saved : []
-  } catch {
-    return []
-  }
-}
-
-function getSavedData() {
-  const invitationId = getInvitationId()
-  if (!invitationId) return { ...defaultData }
-
-  const existing = getInvitations().find(item => item.id === invitationId)
-  return existing ? { ...defaultData, ...existing } : { ...defaultData }
-}
-
 function getInitialTemplate() {
-  const invitationId = getInvitationId()
-  const existing = getInvitations().find(item => item.id === invitationId)
-
-  if (existing?.templateId) {
-    const savedTemplate = String(existing.templateId)
-    if (templateList.some(item => item.id === savedTemplate)) return savedTemplate
-  }
-
   const queryTemplate = new URLSearchParams(window.location.search).get('template')
   return templateList.some(item => item.id === queryTemplate) ? queryTemplate : '1'
 }
 
-function generateId() {
-  return globalThis.crypto?.randomUUID
-    ? globalThis.crypto.randomUUID()
-    : `${Date.now()}-${Math.random().toString(36).slice(2)}`
-}
-
 export default function InvitationBuilder() {
-  const [form, setForm] = useState(getSavedData)
+  const [form, setForm] = useState(defaultData)
   const [templateId, setTemplateId] = useState(getInitialTemplate)
   const [message, setMessage] = useState('')
+  const [loading, setLoading] = useState(Boolean(getInvitationId()))
 
   const invitationId = getInvitationId()
+
+  useEffect(() => {
+    if (!invitationId) {
+      return
+    }
+
+    let active = true
+    getInvitation(invitationId)
+      .then(invitation => {
+        if (!active || !invitation) return
+        setForm({ ...defaultData, ...invitation })
+        setTemplateId(String(invitation.templateId || '1'))
+      })
+      .catch(error => {
+        if (active) setMessage(error.message || 'Gagal memuat undangan.')
+      })
+      .finally(() => {
+        if (active) setLoading(false)
+      })
+
+    return () => {
+      active = false
+    }
+  }, [invitationId])
 
   function updateField(event) {
     const { name, value } = event.target
@@ -93,28 +88,15 @@ export default function InvitationBuilder() {
     setMessage('')
   }
 
-  function saveInvitation() {
+  async function saveInvitation() {
     try {
-      const invitations = getInvitations()
-      const now = new Date().toISOString()
-      const id = invitationId || generateId()
-      const existing = invitations.find(item => item.id === id)
-
-      const invitation = {
+      const saved = await saveInvitationToCloud({
         ...form,
-        id,
+        id: invitationId,
         templateId,
-        createdAt: existing?.createdAt || now,
-        updatedAt: now,
-      }
-
-      const updatedInvitations = existing
-        ? invitations.map(item => item.id === id ? invitation : item)
-        : [...invitations, invitation]
-
-      localStorage.setItem('invitations', JSON.stringify(updatedInvitations))
+      })
       setMessage('Undangan berhasil disimpan!')
-      return id
+      return saved.id
     } catch (error) {
       console.error('Gagal menyimpan undangan:', error)
       setMessage('Gagal menyimpan undangan. Silakan coba lagi.')
@@ -122,8 +104,8 @@ export default function InvitationBuilder() {
     }
   }
 
-  function openPreview() {
-    const id = saveInvitation()
+  async function openPreview() {
+    const id = await saveInvitation()
     if (id) window.location.href = `/preview/${id}`
   }
 
@@ -311,6 +293,8 @@ export default function InvitationBuilder() {
             <label htmlFor="accountName">Nama Pemilik Rekening</label>
             <input id="accountName" name="accountName" value={form.accountName} onChange={updateField} placeholder="Nama pemilik rekening" />
           </div>
+
+          {loading && <p className="builder-status">Memuat undangan...</p>}
 
           <div className="builder-actions">
             <button type="button" className="builder-save" onClick={() => saveInvitation()}>
