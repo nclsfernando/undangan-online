@@ -1,0 +1,7 @@
+{
+  "name": "undangan-online",
+  "private": true,
+  "scripts": {
+    "build": "npm --prefix frontend ci && npm --prefix frontend run build && node scripts/copy-dist.mjs"
+  }
+}
