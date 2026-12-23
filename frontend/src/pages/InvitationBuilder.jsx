@@ -1,5 +1,6 @@
 ﻿import { useEffect, useRef, useState } from 'react'
 import InvitationPaper from './InvitationPaper'
+import PhotoPicker from './PhotoPicker'
 import { getInvitation, saveInvitation as saveInvitationToCloud } from '../lib/data'
 import './invitation-builder.css'
 
@@ -57,6 +58,8 @@ export default function InvitationBuilder() {
   const [loading, setLoading] = useState(Boolean(getInvitationId()))
 
   const invitationId = getInvitationId()
+  const [uploading, setUploading] = useState(0)
+  const trackUpload = change => setUploading(count => count + change)
   // simpan berikutnya memperbarui undangan yang sama, bukan membuat duplikat
   const savedId = useRef(invitationId)
 
@@ -87,6 +90,14 @@ export default function InvitationBuilder() {
   function updateField(event) {
     const { name, value } = event.target
     setForm(previous => ({ ...previous, [name]: value }))
+    setMessage('')
+  }
+
+  function editPhotos(name, edit) {
+    setForm(previous => {
+      const lines = String(previous[name] || '').split('\n').map(line => line.trim()).filter(Boolean)
+      return { ...previous, [name]: edit(lines).join('\n') }
+    })
     setMessage('')
   }
 
@@ -189,13 +200,19 @@ export default function InvitationBuilder() {
           <div className="form-group">
             <label htmlFor="heroPhoto">URL Foto Utama</label>
             <input id="heroPhoto" type="url" name="heroPhoto" value={form.heroPhoto} onChange={updateField} placeholder="https://contoh.com/foto-utama.jpg" />
-            <small>Gunakan URL gambar yang bisa diakses secara publik.</small>
+            <small>Pilih dari galeri, atau tempel URL gambar publik.</small>
+            <PhotoPicker value={form.heroPhoto} onBusy={trackUpload}
+              onAdd={url => editPhotos('heroPhoto', () => [url])}
+              onRemove={() => editPhotos('heroPhoto', () => [])} />
           </div>
 
           <div className="form-group">
             <label htmlFor="gallery">URL Foto Galeri</label>
             <textarea id="gallery" name="gallery" value={form.gallery} onChange={updateField} rows={5} placeholder={'Masukkan satu URL gambar per baris:\nhttps://contoh.com/foto-1.jpg\nhttps://contoh.com/foto-2.jpg'} />
             <small>Setiap baris akan menjadi satu foto galeri.</small>
+            <PhotoPicker multiple value={form.gallery} onBusy={trackUpload}
+              onAdd={url => editPhotos('gallery', lines => [...lines, url])}
+              onRemove={url => editPhotos('gallery', lines => lines.filter(line => line !== url))} />
           </div>
 
           <h3>03. Cerita Perjalanan</h3>
@@ -300,10 +317,10 @@ export default function InvitationBuilder() {
           {loading && <p className="builder-status">Memuat undangan...</p>}
 
           <div className="builder-actions">
-            <button type="button" className="builder-save" onClick={() => saveInvitation()}>
+            <button type="button" className="builder-save" disabled={uploading > 0} onClick={() => saveInvitation()}>
               Simpan Draft
             </button>
-            <button type="button" className="builder-save builder-preview-button" onClick={openPreview}>
+            <button type="button" className="builder-save builder-preview-button" disabled={uploading > 0} onClick={openPreview}>
               Lihat Undangan <span>↗</span>
             </button>
           </div>
