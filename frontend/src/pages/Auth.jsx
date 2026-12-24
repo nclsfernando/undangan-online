@@ -51,8 +51,8 @@ export default function Auth() {
     <main className="auth-page">
       <section className="auth-card">
         <a className="auth-brand" href="/">UNDANGAN<span>.</span></a>
-        <p className="auth-eyebrow">ORGANIZER ACCOUNT</p>
-        <h1>{mode === 'login' ? 'Masuk ke dashboard' : 'Buat akun organizer'}</h1>
+        <p className="auth-eyebrow">AKUN UNDANGAN</p>
+        <h1>{mode === 'login' ? 'Masuk ke dashboard' : 'Buat akun'}</h1>
         <p>Kelola undangan dan RSVP dari satu akun.</p>
 
         {!isSupabaseConfigured && (

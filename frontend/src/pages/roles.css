@@ -1,0 +1,15 @@
+.role-page { max-width:640px; margin:auto; padding:32px 16px; }
+.role-stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:10px; }
+.role-stats p { margin:0; padding:14px; border:1px solid #e3dac9; border-radius:12px; background:#fff; }
+.role-stats strong { display:block; font-size:28px; }
+.role-row { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+.role-row input { flex:1; min-width:180px; }
+.role-page input:not([type="checkbox"]), .role-page select, .role-page button { padding:12px; border:1px solid #c9bda4; border-radius:8px; background:#fff; font:inherit; }
+.guest-list { list-style:none; margin:0; padding:0; display:grid; gap:8px; }
+.guest-list li { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px; border:1px solid #e3dac9; border-radius:12px; background:#fff; }
+.guest-list li.present { background:#eef4e6; border-color:#8ca06c; }
+.guest-list label { display:flex; gap:12px; align-items:center; flex:1; cursor:pointer; }
+.guest-list input[type="checkbox"] { width:24px; height:24px; accent-color:#5d7a3f; }
+.guest-list small { display:block; color:#6f675b; }
+.guest-list span { overflow-wrap:anywhere; }
+.role-page h1 { font-size:28px; font-weight:700; margin:12px 0 16px; }

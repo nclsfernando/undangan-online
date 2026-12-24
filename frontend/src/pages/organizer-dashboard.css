@@ -423,3 +423,6 @@
     transition-duration: .01ms !important;
   }
 }
+
+.client-access { display:flex; gap:8px; margin-top:12px; }
+.client-access input { flex:1; min-width:0; padding:8px; }

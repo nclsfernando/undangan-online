@@ -5,11 +5,25 @@ import {
   deleteInvitation as deleteInvitationFromCloud,
   listInvitations,
   listRsvps,
+  setInvitationClient,
 } from '../lib/data'
 import './organizer-dashboard.css'
 
 export default function OrganizerDashboard() {
-  const { user, signOut } = useAuth()
+  const { user, role, signOut } = useAuth()
+  const canEdit = role !== 'client'
+  const [notice, setNotice] = useState('')
+
+  async function assignClient(event, id) {
+    event.preventDefault()
+    const email = new FormData(event.target).get('email')
+    try {
+      await setInvitationClient(id, email)
+      setNotice(email ? `Akses diberikan ke ${email}.` : 'Akses client dicabut.')
+    } catch (reason) {
+      setNotice(reason.message)
+    }
+  }
   const [invitations, setInvitations] = useState([])
   const [counts, setCounts] = useState({})
   const [loading, setLoading] = useState(true)
@@ -76,7 +90,8 @@ export default function OrganizerDashboard() {
         <nav>
           <a href="/">Beranda</a>
           <a href="/templates">Template</a>
-          <span>{user?.email}</span>
+          {role === 'super_admin' && <a href="/admin">Kelola Akun</a>}
+          <span>{user?.email} ({role})</span>
           <button type="button" onClick={signOut}>Keluar</button>
         </nav>
       </header>
@@ -84,17 +99,18 @@ export default function OrganizerDashboard() {
       <section className="dashboard-content">
         <div className="dashboard-heading">
           <div>
-            <p className="eyebrow">ORGANIZER WORKSPACE</p>
+            <p className="eyebrow">{role === 'client' ? 'CLIENT' : role === 'super_admin' ? 'SUPER ADMIN' : 'ORGANIZER'} WORKSPACE</p>
             <h1>Dashboard Undangan</h1>
             <p>Kelola semua undangan dan konfirmasi tamu Anda.</p>
           </div>
 
-          <a className="primary-button" href="/templates">
+          {canEdit && <a className="primary-button" href="/templates">
             + Buat Undangan
-          </a>
+          </a>}
         </div>
 
         {error && <p className="dashboard-error" role="alert">{error}</p>}
+        {notice && <p role="status">{notice}</p>}
         {loading && <p className="dashboard-loading">Memuat undangan...</p>}
 
         {!loading && <div className="dashboard-stats">
@@ -139,13 +155,13 @@ export default function OrganizerDashboard() {
                 >
                   <div className="invitation-card-top">
                     <span>WEDDING INVITATION</span>
-                    <button
+                    {canEdit && <button
                       type="button"
                       aria-label={`Hapus undangan ${invitation.groom || 'Nama Pria'} dan ${invitation.bride || 'Nama Wanita'}`}
                       onClick={() => deleteInvitation(invitation.id)}
                     >
                       Hapus
-                    </button>
+                    </button>}
                   </div>
 
                   <h3>
@@ -163,16 +179,25 @@ export default function OrganizerDashboard() {
                   </div>
 
                   <div className="invitation-card-actions">
-                    <a href={`/create/${invitation.id}`}>
+                    {canEdit && <a href={`/create/${invitation.id}`}>
                       Edit
-                    </a>
+                    </a>}
                     <a href={`/preview/${invitation.id}`}>
                       Preview
                     </a>
-                    <a href={`/dashboard/rsvp/${invitation.id}`}>
+                    {canEdit && <a href={`/dashboard/rsvp/${invitation.id}`}>
                       Kelola RSVP
+                    </a>}
+                    <a href={`/dashboard/guestbook/${invitation.id}`}>
+                      Buku Tamu
                     </a>
                   </div>
+                  {canEdit && (
+                    <form className="client-access" onSubmit={event => assignClient(event, invitation.id)}>
+                      <input type="email" name="email" placeholder="Email client" aria-label="Email client" />
+                      <button type="submit">Beri Akses</button>
+                    </form>
+                  )}
                 </article>
               ))}
             </div>

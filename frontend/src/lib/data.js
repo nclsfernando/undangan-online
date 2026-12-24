@@ -46,17 +46,13 @@ export async function saveInvitation(invitation) {
 
   const id = invitation.id || globalThis.crypto.randomUUID()
   const now = new Date().toISOString()
-  const { data, error } = await client
-    .from('invitations')
-    .upsert({
-      id,
-      owner_id: user.id,
-      template_id: invitation.templateId || '1',
-      data: invitation,
-      updated_at: now,
-    }, { onConflict: 'id' })
-    .select('id,data,template_id,created_at,updated_at')
-    .single()
+  const columns = 'id,data,template_id,created_at,updated_at'
+  const changes = { template_id: invitation.templateId || '1', data: invitation, updated_at: now }
+  // ubah dulu tanpa mengganti pemilik (super admin boleh mengedit milik organizer)
+  let { data, error } = await client.from('invitations').update(changes).eq('id', id).select(columns).maybeSingle()
+  if (!error && !data) {
+    ({ data, error } = await client.from('invitations').insert({ id, owner_id: user.id, ...changes }).select(columns).single())
+  }
 
   if (error) throw error
   return mapInvitation(data)
@@ -113,3 +109,17 @@ export async function listWishes(invitationId) {
   if (error) throw error
   return data || []
 }
+
+async function run(query) {
+  const { data, error } = await query
+  if (error) throw error
+  return data
+}
+
+export const listGuests = invitationId => run(requireSupabase().from('rsvps')
+  .select('id,name,guests,checked_in_at,checked_in_guests')
+  .eq('invitation_id', invitationId).eq('attendance', 'Hadir').order('name'))
+export const checkIn = (rsvpId, present, guests) => run(requireSupabase().rpc('check_in', { p_rsvp: rsvpId, p_present: present, p_guests: guests }))
+export const setInvitationClient = (invitationId, email) => run(requireSupabase().rpc('set_invitation_client', { p_invitation: invitationId, p_email: email }))
+export const listProfiles = () => run(requireSupabase().from('profiles').select('id,email,role').order('email'))
+export const setUserRole = (userId, role) => run(requireSupabase().rpc('set_user_role', { p_user: userId, p_role: role }))
