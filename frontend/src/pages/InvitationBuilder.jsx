@@ -1,10 +1,18 @@
 ﻿import { useEffect, useRef, useState } from 'react'
 import InvitationPaper from './InvitationPaper'
 import PhotoPicker from './PhotoPicker'
+import { createPlayer, songs } from '../lib/music'
 import { getInvitation, saveInvitation as saveInvitationToCloud } from '../lib/data'
 import './invitation-builder.css'
 
 const defaultData = {
+  groomPhoto: '',
+  bridePhoto: '',
+  story: '',
+  groomFamily: '',
+  brideFamily: '',
+  music: '',
+  musicUrl: '',
   bank: '',
   accountNumber: '',
   accountName: '',
@@ -59,6 +67,21 @@ export default function InvitationBuilder() {
 
   const invitationId = getInvitationId()
   const [uploading, setUploading] = useState(0)
+  const [listening, setListening] = useState(false)
+  const preview = useRef(null)
+  useEffect(() => () => preview.current?.stop(), [])
+
+  function stopSong() {
+    preview.current?.stop()
+    preview.current = null
+    setListening(false)
+  }
+
+  function toggleSong() {
+    if (listening) return stopSong()
+    preview.current = createPlayer(form.music, form.musicUrl)
+    preview.current?.play().then(() => setListening(true)).catch(() => setMessage('Lagu tidak bisa diputar.'))
+  }
   const trackUpload = change => setUploading(count => count + change)
   // simpan berikutnya memperbarui undangan yang sama, bukan membuat duplikat
   const savedId = useRef(invitationId)
@@ -312,6 +335,42 @@ export default function InvitationBuilder() {
           <div className="form-group">
             <label htmlFor="accountName">Nama Pemilik Rekening</label>
             <input id="accountName" name="accountName" value={form.accountName} onChange={updateField} placeholder="Nama pemilik rekening" />
+          </div>
+
+          <h3>08. Foto Mempelai, Cerita, Keluarga, Musik</h3>
+          <div className="form-group">
+            <label htmlFor="groomPhoto">Foto Mempelai Pria</label>
+            <input id="groomPhoto" type="url" name="groomPhoto" value={form.groomPhoto} onChange={updateField} placeholder="https://" />
+            <PhotoPicker value={form.groomPhoto} onBusy={trackUpload}
+              onAdd={url => editPhotos('groomPhoto', () => [url])}
+              onRemove={() => editPhotos('groomPhoto', () => [])} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="bridePhoto">Foto Mempelai Wanita</label>
+            <input id="bridePhoto" type="url" name="bridePhoto" value={form.bridePhoto} onChange={updateField} placeholder="https://" />
+            <PhotoPicker value={form.bridePhoto} onBusy={trackUpload}
+              onAdd={url => editPhotos('bridePhoto', () => [url])}
+              onRemove={() => editPhotos('bridePhoto', () => [])} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="story">Cerita Bertahap (satu per baris)</label>
+            <textarea id="story" name="story" value={form.story} onChange={updateField} rows={4} placeholder={'Kenalan | Januari 2025 | Pertama bertemu...'} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="groomFamily">Turut Mengundang: Keluarga Pria</label>
+            <textarea id="groomFamily" name="groomFamily" value={form.groomFamily} onChange={updateField} rows={4} placeholder={'Satu nama per baris'} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="brideFamily">Turut Mengundang: Keluarga Wanita</label>
+            <textarea id="brideFamily" name="brideFamily" value={form.brideFamily} onChange={updateField} rows={4} placeholder={'Satu nama per baris'} />
+          </div>
+          <div className="form-group">
+            <label htmlFor="music">Lagu Undangan</label>
+            <select id="music" name="music" value={form.music} onChange={event => { updateField(event); stopSong() }}>
+              {songs.map(song => <option key={song.id} value={song.id}>{song.name}</option>)}
+            </select>
+            {form.music === 'custom' && <input type="url" name="musicUrl" aria-label="URL MP3" value={form.musicUrl} onChange={updateField} placeholder="https://.../lagu.mp3" />}
+            {form.music && <button type="button" className="song-preview" onClick={toggleSong}>{listening ? '❚❚ Hentikan' : '▶ Dengarkan'}</button>}
           </div>
 
           {loading && <p className="builder-status">Memuat undangan...</p>}

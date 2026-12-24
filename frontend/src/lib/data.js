@@ -106,3 +106,10 @@ export async function deleteRsvp(id) {
   const { error } = await client.from('rsvps').delete().eq('id', id)
   if (error) throw error
 }
+
+export async function listWishes(invitationId) {
+  const client = requireSupabase()
+  const { data, error } = await client.rpc('get_public_wishes', { p_invitation_id: invitationId })
+  if (error) throw error
+  return data || []
+}

@@ -9,10 +9,13 @@ export default function InvitationPaper({ form, templateId }) {
 
   const chars = Math.max(6, ...`${groom} ${bride}`.split(/\s+/).map(word => word.length))
 
+  const photo = /^(https?:\/\/|data:image\/)/i.test(String(form.heroPhoto || '').trim()) ? form.heroPhoto : ''
+
   return (
-    <div style={{ '--chars': chars }} className={`preview-paper template-design-${templateId}`}>
+    <div style={{ '--chars': chars }} className={`preview-paper template-design-${templateId} ${photo ? 'has-photo' : ''}`}>
       <div className="invitation-artwork">
         <InvitationOrnaments templateId={templateId} />
+        {photo && <img className="paper-photo" src={photo} alt={`${groom} dan ${bride}`} />}
         <div className="monogram">{groom.trim()[0]}<i>&amp;</i>{bride.trim()[0]}</div>
         <p className="preview-kicker">Pernikahan</p>
         <h2 className="preview-names">

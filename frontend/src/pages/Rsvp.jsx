@@ -1,78 +1,32 @@
-﻿import { useEffect, useState } from 'react'
-import { listRsvps, submitRsvp } from '../lib/data'
+import { useEffect, useState } from 'react'
+import { listWishes, submitRsvp } from '../lib/data'
 
 export default function Rsvp({ invitation, guest }) {
   const { id, bank, accountNumber, accountName } = invitation
-
   const [name, setName] = useState(guest || '')
   const [status, setStatus] = useState('')
   const [guests, setGuests] = useState('1')
   const [message, setMessage] = useState('')
-  const [list, setList] = useState([])
+  const [wishes, setWishes] = useState([])
   const [notice, setNotice] = useState('')
+  const [gift, setGift] = useState(false)
   const [copied, setCopied] = useState('')
-
-  const wishes = list.filter(item => item.message)
 
   useEffect(() => {
     let active = true
-    listRsvps(id)
-      .then(data => {
-        if (active) setList(data)
-      })
-      .catch(() => {
-        if (active) setList([])
-      })
-
-    return () => {
-      active = false
-    }
+    listWishes(id).then(data => { if (active) setWishes(data) }).catch(() => {})
+    return () => { active = false }
   }, [id])
 
   async function submit(event) {
     event.preventDefault()
-
-    if (!name.trim()) {
-      setNotice('Mohon isi nama Anda.')
-      return
-    }
-
-    if (!status) {
-      setNotice('Mohon pilih konfirmasi kehadiran.')
-      return
-    }
-
+    if (!name.trim()) return setNotice('Mohon isi nama Anda.')
+    if (!status) return setNotice('Mohon pilih konfirmasi kehadiran.')
+    const entry = { name: name.trim(), attendance: status, guests: status === 'Hadir' ? Number(guests) : 0, message: message.trim() }
     try {
-      const responseId = await submitRsvp(id, {
-        name: name.trim(),
-        attendance: status === 'hadir' ? 'Hadir' : 'Tidak Hadir',
-        guests: status === 'hadir' ? Number(guests) : 0,
-        message: status === 'tidak' ? message.trim() : '',
-        submittedAt: new Date().toISOString(),
-      })
-
-      const entry = {
-        id: responseId,
-        name: name.trim(),
-        attendance: status === 'hadir' ? 'Hadir' : 'Tidak Hadir',
-        guests: status === 'hadir' ? Number(guests) : 0,
-        message: status === 'tidak' ? message.trim() : '',
-        submittedAt: new Date().toISOString(),
-      }
-
-      const next = [
-        ...list.filter(
-          item => item.name.toLowerCase() !== entry.name.toLowerCase()
-        ),
-        entry,
-      ]
-
-      setList(next)
-      setNotice(
-        status === 'hadir'
-          ? 'Terima kasih, sampai jumpa di hari bahagia kami.'
-          : 'Terima kasih atas doa dan ucapannya.'
-      )
+      await submitRsvp(id, entry)
+      if (entry.message) setWishes(list => [entry, ...list.filter(item => item.name.toLowerCase() !== entry.name.toLowerCase())])
+      setNotice('Terima kasih, konfirmasi dan ucapan Anda sudah terkirim.')
     } catch (error) {
       console.error('Gagal menyimpan RSVP:', error)
       setNotice('Gagal menyimpan. Silakan coba lagi.')
@@ -89,89 +43,38 @@ export default function Rsvp({ invitation, guest }) {
   }
 
   return (
-    <section className="rsvp">
-      <h2>Konfirmasi Kehadiran</h2>
-
+    <section className="rsvp" id="ucapan">
+      <h2 className="script">Doa &amp; Ucapan</h2>
       <form onSubmit={submit}>
-        <input
-          value={name}
-          onChange={event => setName(event.target.value)}
-          placeholder="Nama Anda"
-          aria-label="Nama Anda"
-        />
-
+        <input value={name} onChange={e => setName(e.target.value)} placeholder="Nama Anda" aria-label="Nama Anda" maxLength={100} />
+        <textarea value={message} onChange={e => setMessage(e.target.value)} rows={4} maxLength={300} placeholder="Pesan untuk mempelai" aria-label="Pesan untuk mempelai" />
         <div className="rsvp-choice">
-          {[
-            ['hadir', 'Hadir'],
-            ['tidak', 'Tidak Hadir'],
-          ].map(([value, label]) => (
-            <button
-              type="button"
-              key={value}
-              aria-pressed={status === value}
-              onClick={() => {
-                setStatus(value)
-                setNotice('')
-              }}
-            >
-              {label}
-            </button>
+          {['Hadir', 'Tidak Hadir'].map(value => (
+            <button type="button" key={value} aria-pressed={status === value} onClick={() => { setStatus(value); setNotice('') }}>{value}</button>
           ))}
         </div>
-
-        {status === 'hadir' && (
-          <label>
-            Jumlah tamu (maksimal 4 orang)
-            <select
-              value={guests}
-              onChange={event => setGuests(event.target.value)}
-            >
-              {[1, 2, 3, 4].map(number => (
-                <option key={number} value={number}>
-                  {number} orang
-                </option>
-              ))}
+        {status === 'Hadir' && (
+          <label>Jumlah tamu (maksimal 4 orang)
+            <select value={guests} onChange={e => setGuests(e.target.value)}>
+              {[1, 2, 3, 4].map(n => <option key={n} value={n}>{n} orang</option>)}
             </select>
           </label>
         )}
-
-        {status === 'tidak' && (
-          <>
-            <textarea
-              value={message}
-              onChange={event => setMessage(event.target.value)}
-              rows={4}
-              maxLength={300}
-              placeholder="Tulis ucapan selamat dan doa"
-              aria-label="Ucapan selamat"
-            />
-
-            {bank && accountNumber && (
-              <div className="gift">
-                <p>Tanda kasih dapat dikirim ke</p>
-                <strong>{bank} · {accountNumber}</strong>
-                <p>a.n. {accountName}</p>
-                <button type="button" onClick={copy}>
-                  {copied || 'Salin Nomor Rekening'}
-                </button>
-              </div>
-            )}
-          </>
+        <button type="submit">Kirim Pesan</button>
+        {bank && accountNumber && <button type="button" aria-expanded={gift} onClick={() => setGift(!gift)}>Kirim Kado</button>}
+        {gift && (
+          <div className="gift">
+            <p>Tanda kasih dapat dikirim ke</p>
+            <strong>{bank} · {accountNumber}</strong>
+            <p>a.n. {accountName}</p>
+            <button type="button" onClick={copy}>{copied || 'Salin Nomor Rekening'}</button>
+          </div>
         )}
-
-        {status && <button type="submit">Kirim</button>}
       </form>
-
       {notice && <p role="status">{notice}</p>}
-
       {wishes.length > 0 && (
         <ul className="wishes">
-          {wishes.map(item => (
-            <li key={item.id}>
-              <strong>{item.name}</strong>
-              {item.message}
-            </li>
-          ))}
+          {wishes.map((item, i) => <li key={`${item.name}-${i}`}><strong>{item.name}</strong>{item.message}</li>)}
         </ul>
       )}
     </section>
