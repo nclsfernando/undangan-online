@@ -11,7 +11,9 @@ import './organizer-dashboard.css'
 
 export default function OrganizerDashboard() {
   const { user, role, signOut } = useAuth()
-  const canEdit = role !== 'client'
+  // milik sendiri boleh diubah; undangan yang hanya diberi akses cuma bisa dilihat
+  const canEdit = invitation => role === 'super_admin' || invitation.ownerId === user?.id
+  const canShare = role !== 'client'
   const [notice, setNotice] = useState('')
 
   async function assignClient(event, id) {
@@ -104,9 +106,9 @@ export default function OrganizerDashboard() {
             <p>Kelola semua undangan dan konfirmasi tamu Anda.</p>
           </div>
 
-          {canEdit && <a className="primary-button" href="/templates">
+          <a className="primary-button" href="/templates">
             + Buat Undangan
-          </a>}
+          </a>
         </div>
 
         {error && <p className="dashboard-error" role="alert">{error}</p>}
@@ -155,7 +157,7 @@ export default function OrganizerDashboard() {
                 >
                   <div className="invitation-card-top">
                     <span>WEDDING INVITATION</span>
-                    {canEdit && <button
+                    {canEdit(invitation) && <button
                       type="button"
                       aria-label={`Hapus undangan ${invitation.groom || 'Nama Pria'} dan ${invitation.bride || 'Nama Wanita'}`}
                       onClick={() => deleteInvitation(invitation.id)}
@@ -179,20 +181,20 @@ export default function OrganizerDashboard() {
                   </div>
 
                   <div className="invitation-card-actions">
-                    {canEdit && <a href={`/create/${invitation.id}`}>
+                    {canEdit(invitation) && <a href={`/create/${invitation.id}`}>
                       Edit
                     </a>}
                     <a href={`/preview/${invitation.id}`}>
                       Preview
                     </a>
-                    {canEdit && <a href={`/dashboard/rsvp/${invitation.id}`}>
+                    {canEdit(invitation) && <a href={`/dashboard/rsvp/${invitation.id}`}>
                       Kelola RSVP
                     </a>}
                     <a href={`/dashboard/guestbook/${invitation.id}`}>
                       Buku Tamu
                     </a>
                   </div>
-                  {canEdit && (
+                  {canShare && canEdit(invitation) && (
                     <form className="client-access" onSubmit={event => assignClient(event, invitation.id)}>
                       <input type="email" name="email" placeholder="Email client" aria-label="Email client" />
                       <button type="submit">Beri Akses</button>

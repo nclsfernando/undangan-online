@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useAuth } from '../lib/auth-context'
-import { checkIn, listGuests, submitRsvp } from '../lib/data'
+import { checkIn, getOwnerId, listGuests, submitRsvp } from '../lib/data'
 import './roles.css'
 
 export default function GuestBook() {
   const id = window.location.pathname.split('/').filter(Boolean)[2]
-  const { role } = useAuth()
-  const canEdit = role === 'organizer' || role === 'super_admin'
+  const { role, user } = useAuth()
+  const [ownerId, setOwnerId] = useState(null)
+  const canEdit = role === 'super_admin' || ownerId === user?.id
+  useEffect(() => { getOwnerId(id).then(setOwnerId).catch(() => {}) }, [id])
   const [guests, setGuests] = useState([])
   const [search, setSearch] = useState('')
   const [name, setName] = useState('')

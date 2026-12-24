@@ -12,7 +12,6 @@ import Auth from './pages/Auth.jsx'
 import GuestBook from './pages/GuestBook.jsx'
 import AdminUsers from './pages/AdminUsers.jsx'
 
-const editors = ['organizer', 'super_admin']
 const admins = ['super_admin']
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 
@@ -68,8 +67,8 @@ function AppRoutes() {
       <Route path="/preview-template/:id" element={<TemplatePreview />} />
       <Route path="/auth" element={<Auth />} />
 
-      <Route path="/create" element={<ProtectedRoute roles={editors}><InvitationBuilder /></ProtectedRoute>} />
-      <Route path="/create/:id" element={<ProtectedRoute roles={editors}><InvitationBuilder /></ProtectedRoute>} />
+      <Route path="/create" element={<ProtectedRoute><InvitationBuilder /></ProtectedRoute>} />
+      <Route path="/create/:id" element={<ProtectedRoute><InvitationBuilder /></ProtectedRoute>} />
 
       <Route path="/preview/:id" element={<InvitationPage />} />
       <Route path="/invitation/:id" element={<InvitationPage />} />

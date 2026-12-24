@@ -12,6 +12,7 @@ function mapInvitation(row) {
     ...row.data,
     id: row.id,
     templateId: row.template_id,
+    ownerId: row.owner_id,
     createdAt: row.created_at,
     updatedAt: row.updated_at,
   }
@@ -21,7 +22,7 @@ export async function listInvitations() {
   const client = requireSupabase()
   const { data, error } = await client
     .from('invitations')
-    .select('id,data,template_id,created_at,updated_at')
+    .select('id,owner_id,data,template_id,created_at,updated_at')
     .order('updated_at', { ascending: false })
 
   if (error) throw error
@@ -123,3 +124,6 @@ export const checkIn = (rsvpId, present, guests) => run(requireSupabase().rpc('c
 export const setInvitationClient = (invitationId, email) => run(requireSupabase().rpc('set_invitation_client', { p_invitation: invitationId, p_email: email }))
 export const listProfiles = () => run(requireSupabase().from('profiles').select('id,email,role').order('email'))
 export const setUserRole = (userId, role) => run(requireSupabase().rpc('set_user_role', { p_user: userId, p_role: role }))
+
+export const getOwnerId = invitationId => run(requireSupabase().from('invitations')
+  .select('owner_id').eq('id', invitationId).maybeSingle()).then(row => row?.owner_id)
